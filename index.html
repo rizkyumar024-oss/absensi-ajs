@@ -2030,40 +2030,38 @@ document.addEventListener('click', function(e) {
   const isiKartu = card.innerText.trim();
 
   
-    // Cari otomatis array di dalam state yang berisi data pengajuan/status
+      // Cari array data yang berisi catatan/pengajuan
   let rawList = [];
   for (const key in state) {
     if (Array.isArray(state[key]) && state[key].length > 0) {
       const sample = state[key][0];
-      if (sample && typeof sample === 'object' && ('status' in sample || 'reason' in sample || 'alasan' in sample || 'keterangan' in sample || 'type' in sample || 'jenis' in sample)) {
+      if (sample && typeof sample === 'object' && ('catatan' in sample || 'status' in sample || 'alasan' in sample || 'keterangan' in sample)) {
         rawList = state[key];
         break;
       }
     }
   }
+
   const processed = rawList
     .filter(r => r && r.status && String(r.status).toLowerCase() !== 'menunggu' && String(r.status).toLowerCase() !== 'pending')
     .slice()
     .reverse();
 
-
-  // Coba cocokkan berdasarkan urutan (idx)
   const req = processed[idx];
-
-  // Jika ketemu datanya, tampilkan semua field yang ada (kecuali id/foto)
   let detailHtml = '';
-    if (req) {
 
-  console.log('DATA PENGAJUAN:', req);
+  if (req) {
+    // Cari nama karyawan berdasarkan employeeId
+    const empList = state.employees || state.karyawan || [];
+    const emp = empList.find(e => e.id === req.employeeId);
+    const nama = emp ? (emp.name || emp.nama) : (req.empName || req.nama || '-');
 
-    const nama = req.empName || req.nama || (state.employees && state.employees.find(x => x.id === req.empId) ? state.employees.find(x => x.id === req.empId).nama : '-');
-    const jenis = req.type || req.jenis || '-';
-    const tanggal = req.date || req.tanggal || '-';
-    const jam = req.hours || req.jam || req.durasi || '';
+    const jenis = req.type || req.jenis || (req.jamLembur ? `Lembur ${req.jamLembur}j` : '-');
+    const tanggal = req.tanggal || req.date || '-';
+    const jam = (req.clockIn || req.clockOut) ? `${req.clockIn || '-'} - ${req.clockOut || '-'}` : (req.jam || req.hours || '-');
     const status = req.status || '-';
-   const alasan = req ? JSON.stringify(req, null, 2) : isiKartu;
-
-    const foto = req.photo || req.foto || req.image || req.bukti || req.lampiran || '';
+    const alasan = req.catatan || req.alasan || req.keterangan || req.reason || 'Tidak ada keterangan tambahan.';
+    const foto = req.photo || req.foto || req.image || '';
 
     detailHtml = `
       <div><span class="text-xs text-slate-400 block">Nama Karyawan</span><strong class="text-slate-900">${nama}</strong></div>
