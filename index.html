@@ -2041,13 +2041,15 @@ document.addEventListener('click', function(e) {
 
   // Jika ketemu datanya, tampilkan semua field yang ada (kecuali id/foto)
   let detailHtml = '';
-  if (req) {
+  console.log('DATA PENGAJUAN:', req);
+
     const nama = req.empName || req.nama || (state.employees && state.employees.find(x => x.id === req.empId) ? state.employees.find(x => x.id === req.empId).nama : '-');
     const jenis = req.type || req.jenis || '-';
     const tanggal = req.date || req.tanggal || '-';
     const jam = req.hours || req.jam || req.durasi || '';
     const status = req.status || '-';
-    const alasan = req.reason || req.alasan || req.note || req.keterangan || req.catatan || req.desc || req.deskripsi || 'Tidak ada keterangan tambahan.';
+   const alasan = req ? JSON.stringify(req, null, 2) : isiKartu;
+
     const foto = req.photo || req.foto || req.image || req.bukti || req.lampiran || '';
 
     detailHtml = `
