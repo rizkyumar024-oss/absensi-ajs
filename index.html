@@ -28,6 +28,9 @@
   window.firebaseOnValue = onValue;
   window.firebaseUpdate = update;
   window.firebaseRemove = remove;
+      // Tes kirim status koneksi ke Firebase
+  set(ref(db, "status_koneksi"), { online: true, waktu: new Date().toLocaleString("id-ID") });
+
 </script>
     
     <link rel="manifest" href="manifest.json">
