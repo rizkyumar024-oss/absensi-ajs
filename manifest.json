@@ -1,0 +1,8 @@
+{
+  "name": "Absensi CV.ARD JAYA SEMPURNA",
+  "short_name": "Absensi AJS",
+  "start_url": "/absensi-ajs/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#111111"
+}
