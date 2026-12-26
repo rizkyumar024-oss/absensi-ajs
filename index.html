@@ -1879,9 +1879,13 @@ ${lines}
 
         window.addEventListener('DOMContentLoaded', () => {
             loadDB();
-            if (typeof window.initRealtimeSync === 'function') {
-                window.initRealtimeSync();
-            }
+            const waitFirebase = setInterval(() => {
+    if (typeof window.initRealtimeSync === 'function') {
+        clearInterval(waitFirebase);
+        window.initRealtimeSync();
+    }
+}, 300);
+
             const today = getTodayISO();
             const ym = today.substring(0, 7);
             document.getElementById('empFilterMonth').value = ym;
