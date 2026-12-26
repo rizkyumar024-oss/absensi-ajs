@@ -2018,38 +2018,68 @@ function filterRekapKaryawan() {
     card.style.display = (!query || text.includes(query)) ? '' : 'none';
   }
 }
-        // Klik Riwayat Pengajuan Diproses (Admin) -> Tampilkan Pop-up Detail Lengkap dari Data Asli
+        
+// Klik Riwayat Pengajuan Diproses (Admin) -> Tampilkan Pop-up Detail Lengkap
 document.addEventListener('click', function(e) {
   const card = e.target.closest('#admProcessedList > div');
   if (!card) return;
 
-  // Cari data asli di state.requests berdasarkan urutan kartu yang diklik
   const container = document.getElementById('admProcessedList');
   const cards = Array.from(container.children);
   const idx = cards.indexOf(card);
+  const isiKartu = card.innerText.trim();
 
-  const processed = (state.requests || [])
-    .filter(r => r.status && r.status !== 'Menunggu' && r.status !== 'Pending')
+  // Coba cari array data pengajuan di state
+  const rawList = state.requests || state.pengajuan || state.izin || [];
+  const processed = rawList
+    .filter(r => r && r.status && String(r.status).toLowerCase() !== 'menunggu' && String(r.status).toLowerCase() !== 'pending')
     .slice()
     .reverse();
 
+  // Coba cocokkan berdasarkan urutan (idx)
   const req = processed[idx];
-  const isiKartu = card.innerText.trim();
 
-  // Ambil detail lengkap (sesuaikan jika nama properti di form berbeda)
-  const nama = req ? (req.empName || req.nama || (state.employees.find(x => x.id === req.empId) || {}).nama || '-') : '-';
-  const jenis = req ? (req.type || req.jenis || '-') : '-';
-  const tanggal = req ? (req.date || req.tanggal || '-') : '-';
-  const jamLembur = req && (req.hours || req.jam || req.durasi) ? `${req.hours || req.jam || req.durasi} Jam` : '';
-  const status = req ? (req.status || '-') : '-';
-  const alasan = req ? (req.reason || req.alasan || req.note || req.keterangan || req.catatan || 'Tidak ada keterangan tambahan.') : isiKartu;
-  const foto = req ? (req.photo || req.foto || req.image || req.bukti || '') : '';
+  // Jika ketemu datanya, tampilkan semua field yang ada (kecuali id/foto)
+  let detailHtml = '';
+  if (req) {
+    const nama = req.empName || req.nama || (state.employees && state.employees.find(x => x.id === req.empId) ? state.employees.find(x => x.id === req.empId).nama : '-');
+    const jenis = req.type || req.jenis || '-';
+    const tanggal = req.date || req.tanggal || '-';
+    const jam = req.hours || req.jam || req.durasi || '';
+    const status = req.status || '-';
+    const alasan = req.reason || req.alasan || req.note || req.keterangan || req.catatan || req.desc || req.deskripsi || 'Tidak ada keterangan tambahan.';
+    const foto = req.photo || req.foto || req.image || req.bukti || req.lampiran || '';
 
-  // Hapus modal lama jika masih ada
+    detailHtml = `
+      <div><span class="text-xs text-slate-400 block">Nama Karyawan</span><strong class="text-slate-900">${nama}</strong></div>
+      <div class="grid grid-cols-2 gap-2">
+        <div><span class="text-xs text-slate-400 block">Jenis</span><strong>${jenis} ${jam ? `(${jam} Jam)` : ''}</strong></div>
+        <div><span class="text-xs text-slate-400 block">Tanggal</span><strong>${tanggal}</strong></div>
+      </div>
+      <div><span class="text-xs text-slate-400 block">Status</span><strong class="text-emerald-600">${status}</strong></div>
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+        <span class="text-xs font-bold text-slate-500 block mb-1">Alasan / Keterangan</span>
+        <p class="text-slate-800 whitespace-pre-line leading-relaxed">${alasan}</p>
+      </div>
+      ${foto ? `
+        <div>
+          <span class="text-xs font-bold text-slate-500 block mb-1">Lampiran Foto / Bukti</span>
+          <img src="${foto}" alt="Bukti" class="w-full max-h-56 object-contain rounded-xl border border-slate-200">
+        </div>
+      ` : ''}
+    `;
+  } else {
+    detailHtml = `
+      <div class="whitespace-pre-line leading-relaxed mb-2">${isiKartu}</div>
+      <div class="text-xs text-rose-500 bg-rose-50 p-2 rounded-lg">
+        Data detail tidak ditemukan otomatis (Jumlah data di state: ${processed.length}).
+      </div>
+    `;
+  }
+
   const oldModal = document.getElementById('detailPengajuanModal');
   if (oldModal) oldModal.remove();
 
-  // Buat pop-up detail lengkap
   const modal = document.createElement('div');
   modal.id = 'detailPengajuanModal';
   modal.className = 'fixed inset-0 z-[99999] bg-black/50 flex items-center justify-center p-4';
@@ -2060,24 +2090,7 @@ document.addEventListener('click', function(e) {
         <button type="button" onclick="document.getElementById('detailPengajuanModal').remove()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">&times;</button>
       </div>
       <div class="text-sm text-slate-700 space-y-2">
-        ${req ? `
-          <div><span class="text-xs text-slate-400 block">Nama Karyawan</span><strong class="text-slate-900">${nama}</strong></div>
-          <div class="grid grid-cols-2 gap-2">
-            <div><span class="text-xs text-slate-400 block">Jenis</span><strong>${jenis} ${jamLembur ? `(${jamLembur})` : ''}</strong></div>
-            <div><span class="text-xs text-slate-400 block">Tanggal</span><strong>${tanggal}</strong></div>
-          </div>
-          <div><span class="text-xs text-slate-400 block">Status</span><strong class="text-emerald-600">${status}</strong></div>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-            <span class="text-xs font-bold text-slate-500 block mb-1">Alasan / Keterangan</span>
-            <p class="text-slate-800 whitespace-pre-line leading-relaxed">${alasan}</p>
-          </div>
-          ${foto ? `
-            <div>
-              <span class="text-xs font-bold text-slate-500 block mb-1">Lampiran Foto / Bukti</span>
-              <img src="${foto}" alt="Bukti" class="w-full max-h-56 object-contain rounded-xl border border-slate-200">
-            </div>
-          ` : ''}
-        ` : `<div class="whitespace-pre-line leading-relaxed">${isiKartu}</div>`}
+        ${detailHtml}
       </div>
       <button type="button" onclick="document.getElementById('detailPengajuanModal').remove()" class="w-full py-2.5 bg-slate-800 text-white rounded-xl text-xs font-bold mt-2">Tutup</button>
     </div>
