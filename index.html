@@ -2041,6 +2041,8 @@ document.addEventListener('click', function(e) {
 
   // Jika ketemu datanya, tampilkan semua field yang ada (kecuali id/foto)
   let detailHtml = '';
+    if (req) {
+
   console.log('DATA PENGAJUAN:', req);
 
     const nama = req.empName || req.nama || (state.employees && state.employees.find(x => x.id === req.empId) ? state.employees.find(x => x.id === req.empId).nama : '-');
