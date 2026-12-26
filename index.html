@@ -2029,12 +2029,23 @@ document.addEventListener('click', function(e) {
   const idx = cards.indexOf(card);
   const isiKartu = card.innerText.trim();
 
-  // Coba cari array data pengajuan di state
-  const rawList = state.requests || state.pengajuan || state.izin || [];
+  
+    // Cari otomatis array di dalam state yang berisi data pengajuan/status
+  let rawList = [];
+  for (const key in state) {
+    if (Array.isArray(state[key]) && state[key].length > 0) {
+      const sample = state[key][0];
+      if (sample && typeof sample === 'object' && ('status' in sample || 'reason' in sample || 'alasan' in sample || 'keterangan' in sample || 'type' in sample || 'jenis' in sample)) {
+        rawList = state[key];
+        break;
+      }
+    }
+  }
   const processed = rawList
     .filter(r => r && r.status && String(r.status).toLowerCase() !== 'menunggu' && String(r.status).toLowerCase() !== 'pending')
     .slice()
     .reverse();
+
 
   // Coba cocokkan berdasarkan urutan (idx)
   const req = processed[idx];
