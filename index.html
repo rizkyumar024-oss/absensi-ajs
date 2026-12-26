@@ -2018,6 +2018,37 @@ function filterRekapKaryawan() {
     card.style.display = (!query || text.includes(query)) ? '' : 'none';
   }
 }
+        // Klik Riwayat Pengajuan Diproses (Admin) -> Tampilkan Pop-up Detail
+document.addEventListener('click', function(e) {
+  const card = e.target.closest('#admProcessedList > div');
+  if (!card) return;
+
+  const isiLengkap = card.innerText.trim();
+
+  // Hapus modal lama jika masih ada
+  const oldModal = document.getElementById('detailPengajuanModal');
+  if (oldModal) oldModal.remove();
+
+  // Buat pop-up detail
+  const modal = document.createElement('div');
+  modal.id = 'detailPengajuanModal';
+  modal.className = 'fixed inset-0 z-[99999] bg-black/50 flex items-center justify-center p-4';
+  modal.innerHTML = `
+    <div class="bg-white rounded-2xl w-full max-w-sm p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h3 class="text-sm font-extrabold text-slate-800">Detail Pengajuan</h3>
+        <button type="button" onclick="document.getElementById('detailPengajuanModal').remove()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">&times;</button>
+      </div>
+      <div class="text-sm text-slate-700 whitespace-pre-line leading-relaxed">${isiLengkap}</div>
+      <button type="button" onclick="document.getElementById('detailPengajuanModal').remove()" class="w-full py-2.5 bg-slate-800 text-white rounded-xl text-xs font-bold">Tutup</button>
+    </div>
+  `;
+  modal.addEventListener('click', function(ev) {
+    if (ev.target === modal) modal.remove();
+  });
+  document.body.appendChild(modal);
+});
+
 
 </script>
 </body>
