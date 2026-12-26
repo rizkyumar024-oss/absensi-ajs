@@ -1094,7 +1094,8 @@ body > * {
                 `<option value="${e.id}">${escapeHtml(e.nama)}</option>`
             ).join('');
 
-            if (loginSel) loginSel.innerHTML = options || '<option value="">Belum ada karyawan</option>';
+            if (loginSel) loginSel.innerHTML = '<option value="">-- Pilih Karyawan --</option>' + options;
+
             if (attSel) attSel.innerHTML = options;
             if (kabSel) kabSel.innerHTML = options;
         }
