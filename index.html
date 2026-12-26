@@ -3,6 +3,11 @@
 <head>
     <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f2952">
+    <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+</script>
 
     <!-- Firebase Realtime Database SDK -->
 <script type="module">
