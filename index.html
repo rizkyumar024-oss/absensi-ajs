@@ -761,73 +761,50 @@
     </div>
 
     <!-- ======================== FIREBASE APP + ANALYTICS + REALTIME DB ======================== -->
-   <script>alert("File Baru Aktif!");</script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-  const firebaseConfig = {
-    apiKey: "AIzaSyAw1hZK6K6pKb_liDQzzWBeXqCLJ0Izr0s",
-    authDomain: "absensi-ajs-ee7fe.firebaseapp.com",
-    databaseURL: "https://absensi-ajs-ee7fe-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "absensi-ajs-ee7fe",
-    storageBucket: "absensi-ajs-ee7fe.firebasestorage.app",
-    messagingSenderId: "731118650687",
-    appId: "1:731118650687:web:c3d8501a1b2"
-  };
-
-  firebase.initializeApp(firebaseConfig);
-  const db = firebase.database();
-  const DB_PATH = "cv_ard_jaya_sempurna/state_v1";
+  const DB_URL = "https://absensi-ajs-ee7fe-default-rtdb.asia-southeast1.firebasedatabase.app/cv_ard_jaya_sempurna/state_v1.json";
   let isApplyingRemoteState = false;
-
-  window.firebaseDB = db;
 
   window.syncStateToRTDB = function (currentState) {
     if (!currentState || isApplyingRemoteState) return;
-    db.ref(DB_PATH).set(currentState).catch((err) => {
-      console.error("Gagal sinkron ke Realtime DB:", err);
-    });
+    fetch(DB_URL, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(currentState)
+    }).catch((err) => console.error("Gagal simpan:", err));
   };
 
   window.initRealtimeSync = function () {
-    db.ref(DB_PATH).on("value", (snapshot) => {
-      const remote = snapshot.val();
-      if (!remote || !Array.isArray(remote.employees)) {
-        return;
-      }
-
-      isApplyingRemoteState = true;
-      try {
-        state = {
-          adminName: remote.adminName || "Admin",
-          adminPin: String(remote.adminPin || "0000"),
-          employees: remote.employees,
-          attendance: Array.isArray(remote.attendance) ? remote.attendance : [],
-          kasbon: Array.isArray(remote.kasbon) ? remote.kasbon : [],
-          requests: Array.isArray(remote.requests) ? remote.requests : []
-        };
-        saveDB();
-        if (typeof populateEmployeeSelects === "function") {
-          populateEmployeeSelects();
-        }
-        if (typeof session !== "undefined" && session) {
-          if (session.role === "employee" && typeof renderEmployeeAll === "function") {
-            renderEmployeeAll();
-          } else if (session.role === "admin" && typeof renderAdminAll === "function") {
-            renderAdminAll();
+    const tarikData = () => {
+      fetch(DB_URL + "?t=" + Date.now())
+        .then((res) => res.json())
+        .then((remote) => {
+          if (!remote || !Array.isArray(remote.employees)) return;
+          isApplyingRemoteState = true;
+          state = {
+            adminName: remote.adminName || "Admin",
+            adminPin: String(remote.adminPin || "0000"),
+            employees: remote.employees,
+            attendance: Array.isArray(remote.attendance) ? remote.attendance : [],
+            kasbon: Array.isArray(remote.kasbon) ? remote.kasbon : [],
+            requests: Array.isArray(remote.requests) ? remote.requests : []
+          };
+          saveDB();
+          if (typeof populateEmployeeSelects === "function") populateEmployeeSelects();
+          if (typeof session !== "undefined" && session) {
+            if (session.role === "employee" && typeof renderEmployeeAll === "function") renderEmployeeAll();
+            else if (session.role === "admin" && typeof renderAdminAll === "function") renderAdminAll();
           }
-        }
-      } finally {
-        isApplyingRemoteState = false;
-        if (typeof populateEmployeeSelects === "function") {
-          populateEmployeeSelects();
-        }
-      }
-    }, (err) => {
-      console.error("Listener Realtime DB error:", err);
-    });
+          isApplyingRemoteState = false;
+        })
+        .catch((err) => console.error("Gagal tarik:", err));
+    };
+
+    tarikData(); // Langsung tarik saat halaman dibuka
+    setInterval(tarikData, 5000); // Otomatis sinkron ulang setiap 5 detik
   };
 </script>
+
 <script>
         /* ===================== STATE & LOCALSTORAGE + RTDB ===================== */
         const STORAGE_KEY = 'ard_jaya_sempurna_absensi_v1';
