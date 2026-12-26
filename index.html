@@ -751,6 +751,19 @@
                             </button>
                         </div>
                     </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+  <div>
+    <label class="block text-xs font-bold text-slate-600 mb-1">Jam Masuk</label>
+    <input type="time" id="empJamMasukInput" value="08:00" required
+      class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold">
+  </div>
+  <div>
+    <label class="block text-xs font-bold text-slate-600 mb-1">Jam Pulang</label>
+    <input type="time" id="empJamPulangInput" value="16:00" required
+      class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold">
+  </div>
+</div>
+
                     <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-3 rounded-2xl shadow-md transition">
                         Simpan Data Karyawan
                     </button>
@@ -1685,12 +1698,18 @@
                 document.getElementById('empHarianInput').value = emp.uangHarian;
                 document.getElementById('empLemburInput').value = emp.uangLembur;
                 document.getElementById('empPinInput').value = emp.pin;
+                document.getElementById('empJamMasukInput').value = emp.jamMasuk || '08:00';
+document.getElementById('empJamPulangInput').value = emp.jamPulang || '16:00';
+
             } else {
                 document.getElementById('empModalTitle').textContent = 'Tambah Karyawan Baru';
                 document.getElementById('empNameInput').value = '';
                 document.getElementById('empHarianInput').value = 100000;
                 document.getElementById('empLemburInput').value = 20000;
                 document.getElementById('empPinInput').value = '1234';
+                document.getElementById('empJamMasukInput').value = '08:00';
+document.getElementById('empJamPulangInput').value = '16:00';
+
             }
             openModal('employeeModal');
             lucide.createIcons();
@@ -1703,6 +1722,9 @@
             const uangHarian = parseInt(document.getElementById('empHarianInput').value, 10) || 0;
             const uangLembur = parseInt(document.getElementById('empLemburInput').value, 10) || 0;
             const pin = document.getElementById('empPinInput').value.trim();
+            const jamMasuk = document.getElementById('empJamMasukInput').value || '08:00';
+const jamPulang = document.getElementById('empJamPulangInput').value || '16:00';
+
 
             if (id) {
                 const emp = state.employees.find(x => x.id === id);
@@ -1711,6 +1733,9 @@
                     emp.uangHarian = uangHarian;
                     emp.uangLembur = uangLembur;
                     emp.pin = pin;
+                    emp.jamMasuk = jamMasuk;
+emp.jamPulang = jamPulang;
+
                 }
                 showToast('Data karyawan berhasil diperbarui!');
             } else {
@@ -1719,7 +1744,11 @@
                     nama,
                     pin,
                     uangHarian,
-                    uangLembur
+                    uangLembur,
+jamMasuk,
+jamPulang
+
+
                 });
                 showToast('Karyawan baru berhasil ditambahkan!');
             }
