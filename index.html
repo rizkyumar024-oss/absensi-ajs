@@ -799,6 +799,8 @@
             const stateRef = ref(db, DB_PATH);
             onValue(stateRef, (snapshot) => {
                 const remote = snapshot.val();
+                    alert("Firebase OK! Jumlah: " + (remote?.employees?.length || 0));
+
 
                 if (!remote || !Array.isArray(remote.employees) || remote.employees.length === 0) {
                     if (typeof state !== "undefined" && Array.isArray(state.employees) && state.employees.length > 0) {
@@ -830,13 +832,14 @@
                             renderAdminAll();
                         }
                     }
-                } finally {
-                    isApplyingRemoteState = false;
-                }
-            }, (err) => {
-                console.error("Listener Realtime DB error:", err);
-            });
-        };
+        } finally {
+            isApplyingRemoteState = false;
+            populateEmployeeSelects();
+        }
+    }, (err) => {
+        console.error("Listener Realtime DB error:", err);
+    });
+};
     </script>
 
     <script>
