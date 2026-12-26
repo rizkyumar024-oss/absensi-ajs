@@ -1,6 +1,35 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+    <!-- Firebase Realtime Database SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getDatabase, ref, set, push, onValue, update, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAw1hZK6K6pKb_liDQzZWBeXqCLJ0Izr0s",
+    authDomain: "absensi-ajs-ee7fe.firebaseapp.com",
+    databaseURL: "https://absensi-ajs-ee7fe-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "absensi-ajs-ee7fe",
+    storageBucket: "absensi-ajs-ee7fe.firebasestorage.app",
+    messagingSenderId: "731118650687",
+    appId: "1:731118650687:web:c3d8501a1b26d25245bf8a",
+    measurementId: "G-G1F1QBX97M"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  // Jadikan bisa dipakai oleh seluruh skrip di index.html
+  window.firebaseDB = db;
+  window.firebaseRef = ref;
+  window.firebaseSet = set;
+  window.firebasePush = push;
+  window.firebaseOnValue = onValue;
+  window.firebaseUpdate = update;
+  window.firebaseRemove = remove;
+</script>
+    
     <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#111111">
     <meta charset="UTF-8">
