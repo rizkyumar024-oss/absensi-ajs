@@ -465,7 +465,13 @@
                     </div>
 
                     <div class="px-1">
-                        <h3 class="text-sm font-extrabold text-slate-800">Rincian Per Karyawan</h3>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+  <h3 class="text-sm font-extrabold text-slate-800">Rincian Per Karyawan</h3>
+  <input type="text" id="admSearchRekapName" oninput="filterRekapKaryawan()"
+    placeholder="Cari nama..."
+    class="w-36 bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+</div>
+
                     </div>
                     <div id="admRekapList" class="space-y-3"></div>
                 </div>
@@ -1982,6 +1988,19 @@ document.addEventListener('change', function (e) {
     updateReqPhotoVisibility();
   }
 });
+function filterRekapKaryawan() {
+  const input = document.getElementById('admSearchRekapName');
+  const query = (input ? input.value : '').trim().toLowerCase();
+  const container = document.getElementById('admRekapList');
+  if (!container) return;
+
+  const cards = container.children;
+  for (let i = 0; i < cards.length; i++) {
+    const card = cards[i];
+    const text = (card.textContent || '').toLowerCase();
+    card.style.display = (!query || text.includes(query)) ? '' : 'none';
+  }
+}
 
 </script>
 </body>
