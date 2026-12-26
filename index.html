@@ -338,6 +338,27 @@
                                 <input type="number" id="reqHours" min="0.5" max="16" step="0.5" value="1"
                                     class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
                             </div>
+                            <div id="reqPhotoGroup" class="hidden space-y-2">
+  <label class="block text-xs font-bold text-slate-700">
+    Foto Surat Dokter / Bukti Izin
+  </label>
+                                <p class="text-[11px] font-bold text-red-600 bg-red-50 border border-red-200 rounded-lg px-2.5 py-1.5 leading-snug">
+  Wajib memberikan surat keterangan sakit apabila tidak absen terhitung tidak masuk.
+</p>
+
+  <input type="file" id="reqPhotoInput" accept="image/*" capture="environment"
+    onchange="handleReqPhotoSelect(event)"
+    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#0B2C5C] file:text-white">
+  <div id="reqPhotoPreviewWrap" class="hidden relative">
+    <img id="reqPhotoPreview" src="" alt="Preview Surat"
+      class="w-full max-h-48 object-contain rounded-xl border border-slate-200 bg-slate-50">
+    <button type="button" onclick="clearReqPhoto()"
+      class="mt-1.5 w-full bg-red-50 text-red-600 font-bold text-xs py-1.5 rounded-lg border border-red-200">
+      Hapus Foto
+    </button>
+  </div>
+</div>
+
                             <div>
                                 <label class="block text-xs font-bold text-slate-600 mb-1">Keterangan / Alasan</label>
                                 <textarea id="reqNote" rows="2" required placeholder="Contoh: Selesai pengiriman barang sore"
@@ -1875,6 +1896,63 @@ ${lines}
         }
     });
 }
+        let currentReqPhotoData = null;
+
+function handleReqPhotoSelect(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function (e) {
+    const img = new Image();
+    img.onload = function () {
+      const canvas = document.createElement('canvas');
+      const maxW = 600;
+      const scale = img.width > maxW ? maxW / img.width : 1;
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      currentReqPhotoData = canvas.toDataURL('image/jpeg', 0.6);
+      const preview = document.getElementById('reqPhotoPreview');
+      const wrap = document.getElementById('reqPhotoPreviewWrap');
+      if (preview && wrap) {
+        preview.src = currentReqPhotoData;
+        wrap.classList.remove('hidden');
+      }
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearReqPhoto() {
+  currentReqPhotoData = null;
+  const input = document.getElementById('reqPhotoInput');
+  const preview = document.getElementById('reqPhotoPreview');
+  const wrap = document.getElementById('reqPhotoPreviewWrap');
+  if (input) input.value = '';
+  if (preview) preview.src = '';
+  if (wrap) wrap.classList.add('hidden');
+}
+
+function updateReqPhotoVisibility() {
+  const reqType = document.getElementById('reqType');
+  const photoGroup = document.getElementById('reqPhotoGroup');
+  if (!reqType || !photoGroup) return;
+  if (reqType.value === 'Izin' || reqType.value === 'Sakit') {
+    photoGroup.classList.remove('hidden');
+  } else {
+    photoGroup.classList.add('hidden');
+    clearReqPhoto();
+  }
+}
+
+document.addEventListener('change', function (e) {
+  if (e.target && e.target.id === 'reqType') {
+    updateReqPhotoVisibility();
+  }
+});
+
 </script>
 </body>
 </html>
