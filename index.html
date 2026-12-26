@@ -762,89 +762,73 @@
 
     <!-- ======================== FIREBASE APP + ANALYTICS + REALTIME DB ======================== -->
    <script>alert("File Baru Aktif!");</script>
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-analytics.js";
-        import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyAw1hZK6K6pKb_liDQzzWBeXqCLJ0Izr0s",
+    authDomain: "absensi-ajs-ee7fe.firebaseapp.com",
+    databaseURL: "https://absensi-ajs-ee7fe-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "absensi-ajs-ee7fe",
+    storageBucket: "absensi-ajs-ee7fe.firebasestorage.app",
+    messagingSenderId: "731118650687",
+    appId: "1:731118650687:web:c3d8501a1b2"
+  };
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyAw1hZK6K6pKb_liDQzZWBeXqCLJ0Izr0s",
-            authDomain: "absensi-ajs-ee7fe.firebaseapp.com",
-            databaseURL: "https://absensi-ajs-ee7fe-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "absensi-ajs-ee7fe",
-            storageBucket: "absensi-ajs-ee7fe.firebasestorage.app",
-            messagingSenderId: "731118650687",
-            appId: "1:731118650687:web:c3d8501a1b26d25245bf8a",
-            measurementId: "G-G1F1QBX97M"
-        };
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+  const DB_PATH = "cv_ard_jaya_sempurna/state_v1";
+  let isApplyingRemoteState = false;
 
-        const app = initializeApp(firebaseConfig);
-        const analytics = getAnalytics(app);
-        const db = getDatabase(app);
-alert("1. Firebase Siap!");
+  window.firebaseDB = db;
 
-        const DB_PATH = "cv_ard_jaya_sempurna/state_v1";
-        let isApplyingRemoteState = false;
-
-        window.firebaseApp = app;
-        window.firebaseAnalytics = analytics;
-        window.firebaseDB = db;
-
-        window.syncStateToRTDB = function (currentState) {
-            if (!currentState || isApplyingRemoteState) return;
-            set(ref(db, DB_PATH), currentState).catch((err) => {
-                console.error("Gagal sinkron ke Realtime DB:", err);
-            });
-        };
-
-        window.initRealtimeSync = function () {
-            const stateRef = ref(db, DB_PATH);
-            onValue(stateRef, (snapshot) => {
-                const remote = snapshot.val();
-                    alert("Firebase OK! Jumlah: " + (remote?.employees?.length || 0));
-
-
-                if (!remote || !Array.isArray(remote.employees) || remote.employees.length === 0) {
-                    if (typeof state !== "undefined" && Array.isArray(state.employees) && state.employees.length > 0) {
-                          // set(stateRef, state).catch((err) => console.error(...));
-
-                    return;
-                }
-
-                isApplyingRemoteState = true;
-                try {
-                    state = {
-                        adminName: remote.adminName || "Admin Utama",
-                        adminPin: String(remote.adminPin || "0000"),
-                        employees: remote.employees,
-                        attendance: Array.isArray(remote.attendance) ? remote.attendance : [],
-                        kasbon: Array.isArray(remote.kasbon) ? remote.kasbon : [],
-                        requests: Array.isArray(remote.requests) ? remote.requests : []
-                    };
-
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-
-                    if (typeof updateAdminBrandingUI === "function") updateAdminBrandingUI();
-                    if (typeof populateEmployeeSelects === "function") populateEmployeeSelects();
-
-                    if (typeof session !== "undefined") {
-                        if (session.role === "employee" && typeof renderEmployeeAll === "function") {
-                            renderEmployeeAll();
-                        } else if (session.role === "admin" && typeof renderAdminAll === "function") {
-                            renderAdminAll();
-                        }
-                    }
-        } finally {
-            isApplyingRemoteState = false;
-            populateEmployeeSelects();
-        }
-    }, (err) => {
-        console.error("Listener Realtime DB error:", err);
+  window.syncStateToRTDB = function (currentState) {
+    if (!currentState || isApplyingRemoteState) return;
+    db.ref(DB_PATH).set(currentState).catch((err) => {
+      console.error("Gagal sinkron ke Realtime DB:", err);
     });
-};
-    </script>
+  };
 
-    <script>
+  window.initRealtimeSync = function () {
+    db.ref(DB_PATH).on("value", (snapshot) => {
+      const remote = snapshot.val();
+      if (!remote || !Array.isArray(remote.employees)) {
+        return;
+      }
+
+      isApplyingRemoteState = true;
+      try {
+        state = {
+          adminName: remote.adminName || "Admin",
+          adminPin: String(remote.adminPin || "0000"),
+          employees: remote.employees,
+          attendance: Array.isArray(remote.attendance) ? remote.attendance : [],
+          kasbon: Array.isArray(remote.kasbon) ? remote.kasbon : [],
+          requests: Array.isArray(remote.requests) ? remote.requests : []
+        };
+        saveDB();
+        if (typeof populateEmployeeSelects === "function") {
+          populateEmployeeSelects();
+        }
+        if (typeof session !== "undefined" && session) {
+          if (session.role === "employee" && typeof renderEmployeeAll === "function") {
+            renderEmployeeAll();
+          } else if (session.role === "admin" && typeof renderAdminAll === "function") {
+            renderAdminAll();
+          }
+        }
+      } finally {
+        isApplyingRemoteState = false;
+        if (typeof populateEmployeeSelects === "function") {
+          populateEmployeeSelects();
+        }
+      }
+    }, (err) => {
+      console.error("Listener Realtime DB error:", err);
+    });
+  };
+</script>
+<script>
         /* ===================== STATE & LOCALSTORAGE + RTDB ===================== */
         const STORAGE_KEY = 'ard_jaya_sempurna_absensi_v1';
 
