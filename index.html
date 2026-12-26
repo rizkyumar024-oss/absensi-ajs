@@ -802,8 +802,8 @@
 
                 if (!remote || !Array.isArray(remote.employees) || remote.employees.length === 0) {
                     if (typeof state !== "undefined" && Array.isArray(state.employees) && state.employees.length > 0) {
-                        set(stateRef, state).catch((err) => console.error("Gagal upload state awal:", err));
-                    }
+                          // set(stateRef, state).catch((err) => console.error(...));
+
                     return;
                 }
 
