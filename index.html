@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CV. ARD JAYA SEMPURNA - Absensi & Penggajian</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --color-navy: #0B2C5C;
+            --color-bg: #FFFFFF;
+            --color-silver: #8A94A6;
+            --color-card: #F4F6F9;
+        }
+        html, body, *, *::before, *::after {
+            font-family: 'Times New Roman', Times, serif !important;
+        }
+        body {
+            background-color: #F4F6F9;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center sm:py-6">
+
+    <!-- Container Utama Menyerupai Layar HP (Android APK Native) -->
+    <div id="appShell" class="w-full max-w-[400px] min-h-screen sm:min-h-[820px] sm:max-h-[92vh] bg-[#FFFFFF] sm:rounded-[2.25rem] sm:shadow-[0_20px_50px_rgba(11,44,92,0.12)] sm:border sm:border-slate-200 relative flex flex-col overflow-hidden">
+
+        <!-- ======================== LAYAR LOGIN (EXACT REPLICA) ======================== -->
+        <div id="loginView" class="flex-1 flex flex-col bg-[#FFFFFF] overflow-y-auto no-scrollbar">
+            <div class="flex items-center justify-between px-6 pt-3 pb-2 text-[#334155] shrink-0">
+                <span id="statusBarTime" class="text-[12px] font-semibold tracking-tight tabular-nums">08:02</span>
+                <div class="flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 18a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm-4.95-2.83a7 7 0 0 1 9.9 0l1.42-1.42a9 9 0 0 0-12.74 0l1.42 1.42zm-2.83-2.83a11 11 0 0 1 15.56 0l1.41-1.41a13 13 0 0 0-18.38 0l1.41 1.41z"/>
+                    </svg>
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M2 22h20V2L2 22z"/>
+                    </svg>
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="flex-1 flex flex-col px-6 pt-5 pb-4">
+                <div class="text-center mb-6 pt-6">
+                    <h1 class="text-[35px] font-bold tracking-tight text-[#0B2C5C] uppercase leading-tight">CV. ARD JAYA SEMPURNA</h1>
+                    <p class="text-[12px] text-[#64748B] mt-1 font-medium">Sistem Absensi & Upah Harian</p>
+                </div>
+
+                <div class="bg-[#FFFFFF] rounded-2xl border border-slate-100 shadow-[0_8px_30px_rgba(11,44,92,0.08)] overflow-hidden">
+                    <div class="grid grid-cols-2 border-b border-[#E2E8F0] bg-[#FFFFFF]">
+                        <button type="button" id="tabBtnKaryawan" onclick="switchLoginRole('employee')"
+                            class="py-3.5 text-xs font-bold tracking-wider uppercase transition-all text-[#0B2C5C] border-b-[3px] border-[#0B2C5C]">
+                            Karyawan
+                        </button>
+                        <button type="button" id="tabBtnAdmin" onclick="switchLoginRole('admin')"
+                            class="py-3.5 text-xs font-bold tracking-wider uppercase transition-all text-[#64748B] border-b-[3px] border-transparent hover:text-[#0B2C5C]">
+                            Admin
+                        </button>
+                    </div>
+
+                    <div class="p-6">
+                        <div id="loginErrorBox" class="hidden mb-4 bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold px-4 py-3 rounded-xl flex items-center gap-2">
+                            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                            <span id="loginErrorText">PIN yang Anda masukkan salah.</span>
+                        </div>
+
+                        <form id="formLoginEmployee" onsubmit="handleEmployeeLogin(event)" class="space-y-4">
+                            <div>
+                                <label for="loginEmpSelect" class="block text-[11px] font-bold uppercase tracking-wide text-[#0B2C5C] mb-1.5">Pilih Karyawan</label>
+                                <div class="relative">
+                                    <select id="loginEmpSelect" required
+                                        class="w-full bg-[#FFFFFF] border border-[#CBD5E1] rounded-lg px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0B2C5C] focus:border-[#0B2C5C] appearance-none pr-10">
+                                    </select>
+                                    <i data-lucide="chevron-down" class="w-4 h-4 text-[#64748B] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="loginEmpPin" class="block text-[11px] font-bold uppercase tracking-wide text-[#0B2C5C] mb-1.5">PIN Masuk</label>
+                                <div class="relative">
+                                    <input type="password" id="loginEmpPin" required placeholder="••••"
+                                        class="w-full bg-[#FFFFFF] border border-[#CBD5E1] rounded-lg pl-3.5 pr-11 py-3 text-sm font-bold tracking-widest text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0B2C5C] focus:border-[#0B2C5C]">
+                                    <button type="button" onclick="togglePassword('loginEmpPin', 'eyeEmpLogin')" aria-label="Lihat PIN"
+                                        class="w-9 h-9 rounded-lg flex items-center justify-center text-[#64748B] hover:text-[#0B2C5C] absolute right-1 top-1/2 -translate-y-1/2 transition">
+                                        <i id="eyeEmpLogin" data-lucide="eye" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button type="submit"
+                                class="w-full bg-[#0B2C5C] hover:bg-[#09234A] text-white font-bold text-sm uppercase tracking-wider py-3.5 rounded-full shadow-md active:scale-[0.98] transition mt-1">
+                                Masuk
+                            </button>
+                        </form>
+
+                        <form id="formLoginAdmin" onsubmit="handleAdminLogin(event)" class="space-y-4 hidden">
+                            <div class="bg-[#F4F6F9] border border-slate-200 rounded-lg p-3 flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-lg bg-[#0B2C5C] text-white flex items-center justify-center shrink-0">
+                                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">Akun Pengelola</div>
+                                    <div id="loginAdminNameDisplay" class="text-sm font-bold text-[#0B2C5C] truncate">Admin Utama</div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="loginAdminPin" class="block text-[11px] font-bold uppercase tracking-wide text-[#0B2C5C] mb-1.5">PIN Masuk</label>
+                                <div class="relative">
+                                    <input type="password" id="loginAdminPin" required placeholder="••••"
+                                        class="w-full bg-[#FFFFFF] border border-[#CBD5E1] rounded-lg pl-3.5 pr-11 py-3 text-sm font-bold tracking-widest text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0B2C5C] focus:border-[#0B2C5C]">
+                                    <button type="button" onclick="togglePassword('loginAdminPin', 'eyeAdminLogin')" aria-label="Lihat PIN"
+                                        class="w-9 h-9 rounded-lg flex items-center justify-center text-[#64748B] hover:text-[#0B2C5C] absolute right-1 top-1/2 -translate-y-1/2 transition">
+                                        <i id="eyeAdminLogin" data-lucide="eye" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button type="submit"
+                                class="w-full bg-[#0B2C5C] hover:bg-[#09234A] text-white font-bold text-sm uppercase tracking-wider py-3.5 rounded-full shadow-md active:scale-[0.98] transition mt-1">
+                                Masuk
+                            </button>
+                        </form>
+
+                        <div class="mt-4 text-center space-y-1">
+                            <div id="demoHintBox" class="text-[11px] text-[#64748B] font-medium">
+                                PIN Default: 1234 (Karyawan) | 0000 (Admin)
+                            </div>
+                            <div class="text-[11px] font-semibold text-[#0B2C5C]">
+                                Lupa PIN? Hubungi Admin
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-auto pt-6 pb-3 text-center text-[11px] text-[#64748B] font-medium space-y-0.5">
+                    <div>v2.0 • CV. ARD JAYA SEMPURNA</div>
+                    <div>Jam Kerja: 08:00 - 16:00</div>
+                </div>
+
+                <div class="w-28 h-1 bg-slate-600/80 rounded-full mx-auto mt-1"></div>
+            </div>
+        </div>
+
+        <!-- ======================== TAMPILAN KARYAWAN ======================== -->
+        <div id="employeeView" class="hidden flex-1 flex flex-col min-h-0 bg-[#F4F6F9]">
+            <header class="bg-[#0B2C5C] text-white px-4 pt-4 pb-5 shadow-md shrink-0">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-300">CV. ARD JAYA SEMPURNA</div>
+                        <h2 id="empHeaderName" class="text-sm font-bold truncate">RIZKY RAHMANSYAH UMAR</h2>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="openEmpChangePinModal()" title="Ganti PIN Mandiri"
+                            class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 flex items-center justify-center active:scale-95 transition">
+                            <i data-lucide="key-round" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" onclick="logout()" title="Keluar"
+                            class="h-9 px-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 flex items-center gap-1.5 text-xs font-bold active:scale-95 transition">
+                            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                            Keluar
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-y-auto no-scrollbar px-4 py-4 pb-24 space-y-4">
+                <div id="empTabBeranda" class="space-y-4 animate-fade-in">
+                    <section class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 text-center">
+                        <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full mb-2">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                            <span id="empTodayDateText">-</span>
+                        </div>
+                        <div id="empLiveClock" class="text-4xl font-extrabold tracking-tight text-slate-900 tabular-nums">00:00:00</div>
+                        <div class="text-xs font-medium text-slate-500 mt-1">Jam Kerja Resmi: <b class="text-slate-700">08:00 - 16:00 WIB</b></div>
+
+                        <div id="empTodayStatusBanner" class="mt-4 rounded-2xl p-3 bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-600">
+                            Memuat status absensi...
+                        </div>
+
+                        <div class="mt-4">
+                            <button type="button" id="btnEmpClockAction" onclick="handleEmpClockAction()"
+                                class="w-full py-4 rounded-2xl font-extrabold text-sm text-white shadow-lg transition active:scale-[0.98] flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600">
+                                <i data-lucide="fingerprint" class="w-5 h-5"></i>
+                                <span>ABSEN MASUK</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5 mt-4 text-left">
+                            <div class="bg-slate-50 border border-slate-100 rounded-2xl p-3">
+                                <div class="text-[10px] font-bold uppercase text-slate-400">Jam Masuk</div>
+                                <div id="empTodayInTime" class="text-base font-extrabold text-slate-800 mt-0.5">--:--</div>
+                                <div id="empTodayInNote" class="text-[10px] font-semibold text-slate-500 mt-0.5">Belum absen</div>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-100 rounded-2xl p-3">
+                                <div class="text-[10px] font-bold uppercase text-slate-400">Jam Pulang</div>
+                                <div id="empTodayOutTime" class="text-base font-extrabold text-slate-800 mt-0.5">--:--</div>
+                                <div id="empTodayOutNote" class="text-[10px] font-semibold text-slate-500 mt-0.5">Belum pulang</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="flex items-center justify-between px-1">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Ringkasan Bulan Ini</h3>
+                        <input type="month" id="empFilterMonth" onchange="renderEmployeeAll()"
+                            class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <section class="bg-gradient-to-br from-indigo-700 via-blue-700 to-blue-800 text-white rounded-3xl p-5 shadow-md">
+                        <div class="text-xs font-medium text-blue-100">Estimasi Gaji Bersih</div>
+                        <div id="empSumGajiBersih" class="text-3xl font-extrabold tracking-tight mt-1">Rp 0</div>
+                        <div class="grid grid-cols-3 gap-2 mt-4 pt-3.5 border-t border-white/15">
+                            <div>
+                                <div class="text-[10px] text-blue-200">Total Hadir</div>
+                                <div id="empSumHadir" class="text-sm font-extrabold mt-0.5">0 Hari</div>
+                            </div>
+                            <div>
+                                <div class="text-[10px] text-blue-200">Total Lembur</div>
+                                <div id="empSumLembur" class="text-sm font-extrabold mt-0.5">0 Jam</div>
+                            </div>
+                            <div>
+                                <div class="text-[10px] text-blue-200">Kasbon</div>
+                                <div id="empSumKasbon" class="text-sm font-extrabold mt-0.5 text-amber-300">Rp 0</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 grid grid-cols-2 gap-3 text-center">
+                        <div class="bg-slate-50 rounded-xl p-2.5">
+                            <div class="text-[10px] font-semibold text-slate-500">Tarif Harian</div>
+                            <div id="empRateHarian" class="text-sm font-extrabold text-indigo-700 mt-0.5">Rp 0</div>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-2.5">
+                            <div class="text-[10px] font-semibold text-slate-500">Tarif Lembur / Jam</div>
+                            <div id="empRateLembur" class="text-sm font-extrabold text-indigo-700 mt-0.5">Rp 0</div>
+                        </div>
+                    </section>
+                </div>
+
+                <div id="empTabRiwayat" class="hidden space-y-4 animate-fade-in">
+                    <div class="flex items-center justify-between px-1">
+                        <h3 class="text-sm font-extrabold text-slate-800">Riwayat Absensi</h3>
+                        <span id="empHistoryMonthLabel" class="text-[11px] font-bold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full"></span>
+                    </div>
+                    <div id="empAttendanceList" class="space-y-2.5"></div>
+
+                    <div class="pt-2 px-1">
+                        <h3 class="text-sm font-extrabold text-slate-800">Riwayat Kasbon / Potongan</h3>
+                    </div>
+                    <div id="empKasbonList" class="space-y-2.5"></div>
+                </div>
+
+                <div id="empTabAjukan" class="hidden space-y-4 animate-fade-in">
+                    <section class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100">
+                        <h3 class="text-sm font-extrabold text-slate-800 mb-3 flex items-center gap-2">
+                            <i data-lucide="file-plus-2" class="w-4 h-4 text-indigo-600"></i>
+                            Form Pengajuan Lembur / Izin
+                        </h3>
+                        <form onsubmit="submitEmpRequest(event)" class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Jenis Pengajuan</label>
+                                <select id="reqType" onchange="toggleReqOvertimeField()"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="Lembur">Lembur</option>
+                                    <option value="Izin">Izin</option>
+                                    <option value="Sakit">Sakit</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal</label>
+                                <input type="date" id="reqDate" required
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div id="reqHoursGroup">
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Jumlah Jam Lembur</label>
+                                <input type="number" id="reqHours" min="0.5" max="16" step="0.5" value="1"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Keterangan / Alasan</label>
+                                <textarea id="reqNote" rows="2" required placeholder="Contoh: Selesai pengiriman barang sore"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"></textarea>
+                            </div>
+                            <button type="submit"
+                                class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-3 rounded-2xl shadow-sm active:scale-[0.98] transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                Kirim Pengajuan ke Admin
+                            </button>
+                        </form>
+                    </section>
+
+                    <div class="px-1">
+                        <h3 class="text-sm font-extrabold text-slate-800">Status Pengajuan Saya</h3>
+                    </div>
+                    <div id="empRequestList" class="space-y-2.5"></div>
+                </div>
+            </main>
+
+            <nav class="bg-[#FFFFFF] border-t border-slate-200 px-3 py-2 flex justify-around shrink-0 shadow-[0_-4px_12px_rgba(11,44,92,0.05)]">
+                <button type="button" onclick="switchEmpTab('beranda')" id="navEmpBeranda"
+                    class="flex-1 flex flex-col items-center gap-1 py-1 text-[#0B2C5C] font-bold">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                    <span class="text-[10px]">Beranda</span>
+                </button>
+                <button type="button" onclick="switchEmpTab('riwayat')" id="navEmpRiwayat"
+                    class="flex-1 flex flex-col items-center gap-1 py-1 text-[#8A94A6] font-semibold">
+                    <i data-lucide="history" class="w-5 h-5"></i>
+                    <span class="text-[10px]">Riwayat</span>
+                </button>
+                <button type="button" onclick="switchEmpTab('ajukan')" id="navEmpAjukan"
+                    class="flex-1 flex flex-col items-center gap-1 py-1 text-[#8A94A6] font-semibold">
+                    <i data-lucide="file-plus-2" class="w-5 h-5"></i>
+                    <span class="text-[10px]">Ajukan</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- ======================== TAMPILAN ADMIN ======================== -->
+        <div id="adminView" class="hidden flex-1 flex flex-col min-h-0 bg-[#F4F6F9]">
+            <header class="bg-[#0B2C5C] text-white px-4 pt-4 pb-5 shadow-md shrink-0">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                            <span id="adminHeaderName">Admin Utama</span>
+                        </div>
+                        <h2 class="text-sm font-bold truncate">CV. ARD JAYA SEMPURNA</h2>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="openAdminSettingsModal()" title="Pengaturan Admin"
+                            class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 flex items-center justify-center active:scale-95 transition">
+                            <i data-lucide="settings" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" onclick="logout()" title="Keluar"
+                            class="h-9 px-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 flex items-center gap-1.5 text-xs font-bold active:scale-95 transition">
+                            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                            Keluar
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-y-auto no-scrollbar px-4 py-4 pb-24 space-y-4">
+                <div id="admTabRekap" class="space-y-4 animate-fade-in">
+                    <div class="flex items-center justify-between px-1">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Rekap Gaji Bulanan</h3>
+                        <input type="month" id="admFilterMonth" onchange="renderAdminAll()"
+                            class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <section class="bg-gradient-to-br from-blue-700 via-indigo-700 to-indigo-900 text-white rounded-3xl p-5 shadow-md">
+                        <div class="text-xs text-blue-100 font-medium">Total Pengeluaran Gaji Bersih</div>
+                        <div id="admTotalGajiAll" class="text-3xl font-extrabold tracking-tight mt-1">Rp 0</div>
+                        <div class="grid grid-cols-3 gap-2 mt-4 pt-3.5 border-t border-white/15">
+                            <div>
+                                <div class="text-[10px] text-blue-200">Total Hadir</div>
+                                <div id="admTotalHadirAll" class="text-sm font-extrabold mt-0.5">0 Hari</div>
+                            </div>
+                            <div>
+                                <div class="text-[10px] text-blue-200">Total Lembur</div>
+                                <div id="admTotalLemburAll" class="text-sm font-extrabold mt-0.5">0 Jam</div>
+                            </div>
+                            <div>
+                                <div class="text-[10px] text-blue-200">Total Kasbon</div>
+                                <div id="admTotalKasbonAll" class="text-sm font-extrabold mt-0.5 text-amber-300">Rp 0</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="exportRekapCSV()"
+                            class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-3 rounded-2xl shadow-sm flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
+                            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                            Ekspor Excel (CSV)
+                        </button>
+                        <button type="button" onclick="copyAllWhatsApp()"
+                            class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold py-3 rounded-2xl shadow-sm flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            Salin Laporan WA
+                        </button>
+                    </div>
+
+                    <div class="px-1">
+                        <h3 class="text-sm font-extrabold text-slate-800">Rincian Per Karyawan</h3>
+                    </div>
+                    <div id="admRekapList" class="space-y-3"></div>
+                </div>
+
+                <div id="admTabValidasi" class="hidden space-y-4 animate-fade-in">
+                    <div class="flex items-center justify-between px-1">
+                        <h3 class="text-sm font-extrabold text-slate-800">Antrean Pengajuan Karyawan</h3>
+                        <span id="admPendingCountBadge" class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">0 Menunggu</span>
+                    </div>
+                    <div id="admPendingList" class="space-y-3"></div>
+
+                    <div class="pt-2 px-1">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Riwayat Pengajuan Diproses</h3>
+                    </div>
+                    <div id="admProcessedList" class="space-y-2.5"></div>
+                </div>
+
+                <div id="admTabAbsensi" class="hidden space-y-4 animate-fade-in">
+                    <section class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100">
+                        <h3 class="text-sm font-extrabold text-slate-800 mb-3 flex items-center gap-2">
+                            <i data-lucide="calendar-check" class="w-4 h-4 text-indigo-600"></i>
+                            Input / Koreksi Absensi Manual
+                        </h3>
+                        <form onsubmit="saveAdminAttendance(event)" class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Karyawan</label>
+                                <select id="admAttEmp" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal</label>
+                                    <input type="date" id="admAttDate" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-3 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">Status</label>
+                                    <select id="admAttStatus" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-3 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                        <option value="Hadir">Hadir</option>
+                                        <option value="Izin">Izin</option>
+                                        <option value="Sakit">Sakit</option>
+                                        <option value="Alpha">Alpha</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">Jam Lembur</label>
+                                    <input type="number" id="admAttLembur" min="0" max="16" step="0.5" value="0" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">Catatan</label>
+                                    <input type="text" id="admAttNote" placeholder="Opsional" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-3 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-3 rounded-2xl shadow-sm active:scale-[0.98] transition">
+                                Simpan Absensi
+                            </button>
+                        </form>
+                    </section>
+
+                    <section class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100">
+                        <h3 class="text-sm font-extrabold text-slate-800 mb-3 flex items-center gap-2">
+                            <i data-lucide="banknote" class="w-4 h-4 text-rose-600"></i>
+                            Catat Kasbon / Potongan Gaji
+                        </h3>
+                        <form onsubmit="saveAdminKasbon(event)" class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Karyawan</label>
+                                <select id="admKasbonEmp" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal</label>
+                                    <input type="date" id="admKasbonDate" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-3 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">Nominal (Rp)</label>
+                                    <input type="number" id="admKasbonAmount" required min="1000" step="1000" placeholder="50000" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Keterangan</label>
+                                <input type="text" id="admKasbonNote" required placeholder="Contoh: Pinjaman pribadi / Potongan" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <button type="submit" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs py-3 rounded-2xl shadow-sm active:scale-[0.98] transition">
+                                Simpan Kasbon / Potongan
+                            </button>
+                        </form>
+                    </section>
+
+                    <div class="px-1">
+                        <h3 class="text-sm font-extrabold text-slate-800">Riwayat Kasbon Bulan Ini</h3>
+                    </div>
+                    <div id="admKasbonHistoryList" class="space-y-2.5"></div>
+                </div>
+
+                <div id="admTabKaryawan" class="hidden space-y-4 animate-fade-in">
+                    <div class="flex items-center justify-between px-1">
+                        <h3 class="text-sm font-extrabold text-slate-800">Daftar Karyawan</h3>
+                        <button type="button" onclick="openEmployeeModal()"
+                            class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow-sm active:scale-95 transition">
+                            <i data-lucide="user-plus" class="w-4 h-4"></i>
+                            Tambah
+                        </button>
+                    </div>
+                    <div id="admEmployeeList" class="space-y-3"></div>
+                </div>
+            </main>
+
+            <nav class="bg-white border-t border-slate-200 px-2 py-2 flex justify-around shrink-0 shadow-[0_-4px_12px_rgba(15,23,42,0.05)]">
+                <button type="button" onclick="switchAdmTab('rekap')" id="navAdmRekap"
+                    class="flex-1 flex flex-col items-center gap-1 py-1 text-indigo-600 font-bold">
+                    <i data-lucide="wallet" class="w-5 h-5"></i>
+                    <span class="text-[10px]">Rekap</span>
+                </button>
+                <button type="button" onclick="switchAdmTab('validasi')" id="navAdmValidasi"
+                    class="flex-1 flex flex-col items-center gap-1 py-1 text-slate-400 font-semibold relative">
+                    <span id="navAdmPendingDot" class="hidden absolute top-0.5 right-[28%] w-2.5 h-2.5 bg-rose-500 rounded-full border-2 border-white"></span>
+                    <i data-lucide="check-square" class="w-5 h-5"></i>
+                    <span class="text-[10px]">Validasi</span>
+                </button>
+                <button type="button" onclick="switchAdmTab('absensi')" id="navAdmAbsensi"
+                    class="flex-1 flex flex-col items-center gap-1 py-1 text-slate-400 font-semibold">
+                    <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                    <span class="text-[10px]">Absensi</span>
+                </button>
+                <button type="button" onclick="switchAdmTab('karyawan')" id="navAdmKaryawan"
+                    class="flex-1 flex flex-col items-center gap-1 py-1 text-slate-400 font-semibold">
+                    <i data-lucide="users" class="w-5 h-5"></i>
+                    <span class="text-[10px]">Karyawan</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- ======================== MODAL GANTI PIN KARYAWAN ======================== -->
+        <div id="empChangePinModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 items-center justify-center p-4">
+            <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl animate-fade-in">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="key-round" class="w-4 h-4 text-indigo-600"></i>
+                        Ganti PIN Mandiri
+                    </h3>
+                    <button type="button" onclick="closeModal('empChangePinModal')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <form onsubmit="saveEmpOwnPin(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">PIN Lama</label>
+                        <div class="relative">
+                            <input type="password" id="empOldPin" required placeholder="Masukkan PIN lama"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-3.5 pr-11 py-2.5 text-sm font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <button type="button" onclick="togglePassword('empOldPin', 'eyeEmpOld')" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-500 absolute right-1.5 top-1/2 -translate-y-1/2">
+                                <i id="eyeEmpOld" data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">PIN Baru (Minimal 4 karakter)</label>
+                        <div class="relative">
+                            <input type="password" id="empNewPin" required minlength="4" maxlength="16" placeholder="PIN baru"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-3.5 pr-11 py-2.5 text-sm font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <button type="button" onclick="togglePassword('empNewPin', 'eyeEmpNew')" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-500 absolute right-1.5 top-1/2 -translate-y-1/2">
+                                <i id="eyeEmpNew" data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Konfirmasi PIN Baru</label>
+                        <div class="relative">
+                            <input type="password" id="empConfirmPin" required minlength="4" maxlength="16" placeholder="Ulangi PIN baru"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-3.5 pr-11 py-2.5 text-sm font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <button type="button" onclick="togglePassword('empConfirmPin', 'eyeEmpConf')" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-500 absolute right-1.5 top-1/2 -translate-y-1/2">
+                                <i id="eyeEmpConf" data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-3 rounded-2xl shadow-md transition">
+                        Simpan PIN Baru
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ======================== MODAL PENGATURAN ADMIN ======================== -->
+        <div id="adminSettingsModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 items-center justify-center p-4">
+            <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl animate-fade-in max-h-[90vh] overflow-y-auto no-scrollbar">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="settings" class="w-4 h-4 text-indigo-600"></i>
+                        Pengaturan Akun Admin
+                    </h3>
+                    <button type="button" onclick="closeModal('adminSettingsModal')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <form onsubmit="saveAdminProfile(event)" class="space-y-3 pb-4 mb-4 border-b border-slate-100">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Profil Admin</div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Nama Admin</label>
+                        <input type="text" id="settingAdminName" required placeholder="Admin Utama"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <button type="submit" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs py-2.5 rounded-2xl transition">
+                        Simpan Nama Admin
+                    </button>
+                </form>
+
+                <form onsubmit="saveAdminPassword(event)" class="space-y-3">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Keamanan Akun</div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">PIN / Kata Sandi Lama</label>
+                        <div class="relative">
+                            <input type="password" id="admOldPin" required placeholder="PIN lama"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-3.5 pr-11 py-2.5 text-sm font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <button type="button" onclick="togglePassword('admOldPin', 'eyeAdmOld')" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-500 absolute right-1.5 top-1/2 -translate-y-1/2">
+                                <i id="eyeAdmOld" data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">PIN / Kata Sandi Baru</label>
+                        <div class="relative">
+                            <input type="password" id="admNewPin" required minlength="4" maxlength="16" placeholder="Minimal 4 karakter"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-3.5 pr-11 py-2.5 text-sm font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <button type="button" onclick="togglePassword('admNewPin', 'eyeAdmNew')" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-500 absolute right-1.5 top-1/2 -translate-y-1/2">
+                                <i id="eyeAdmNew" data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Konfirmasi PIN Baru</label>
+                        <div class="relative">
+                            <input type="password" id="admConfirmPin" required minlength="4" maxlength="16" placeholder="Ulangi PIN baru"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-3.5 pr-11 py-2.5 text-sm font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <button type="button" onclick="togglePassword('admConfirmPin', 'eyeAdmConf')" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-500 absolute right-1.5 top-1/2 -translate-y-1/2">
+                                <i id="eyeAdmConf" data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-3 rounded-2xl shadow-md transition">
+                        Simpan PIN Admin Baru
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ======================== MODAL TAMBAH / EDIT KARYAWAN ======================== -->
+        <div id="employeeModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 items-center justify-center p-4">
+            <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl animate-fade-in">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 id="empModalTitle" class="text-base font-extrabold text-slate-900">Tambah Karyawan</h3>
+                    <button type="button" onclick="closeModal('employeeModal')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <form onsubmit="saveEmployeeForm(event)" class="space-y-3">
+                    <input type="hidden" id="editEmpId">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Nama Lengkap</label>
+                        <input type="text" id="empNameInput" required placeholder="Contoh: RIZKY RAHMANSYAH UMAR"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Uang / Hari (Rp)</label>
+                            <input type="number" id="empHarianInput" required min="0" step="1000" value="100000"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Lembur / Jam (Rp)</label>
+                            <input type="number" id="empLemburInput" required min="0" step="1000" value="20000"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">PIN Karyawan (Minimal 4 karakter)</label>
+                        <div class="relative">
+                            <input type="password" id="empPinInput" required minlength="4" maxlength="16" placeholder="1234"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-3.5 pr-11 py-2.5 text-sm font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <button type="button" onclick="togglePassword('empPinInput', 'eyeEmpModal')" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-500 absolute right-1.5 top-1/2 -translate-y-1/2">
+                                <i id="eyeEmpModal" data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-3 rounded-2xl shadow-md transition">
+                        Simpan Data Karyawan
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ======================== MODAL KONFIRMASI HAPUS ======================== -->
+        <div id="confirmModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 items-center justify-center p-4">
+            <div class="bg-white w-full max-w-xs rounded-3xl p-6 shadow-2xl text-center animate-fade-in">
+                <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="trash-2" class="w-6 h-6"></i>
+                </div>
+                <h3 id="confirmTitle" class="text-base font-extrabold text-slate-900 mb-1">Konfirmasi Hapus</h3>
+                <p id="confirmMessage" class="text-xs text-slate-600 mb-5 leading-relaxed">Yakin ingin menghapus data ini?</p>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="closeModal('confirmModal')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold py-2.5 rounded-xl transition">Batal</button>
+                    <button type="button" id="confirmActionBtn" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold py-2.5 rounded-xl transition">Ya, Hapus</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================== NOTIFIKASI TOAST ======================== -->
+        <div id="toastBox" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[60] max-w-[90%] w-auto">
+            <div id="toastInner" class="bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2">
+                <i id="toastIcon" data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                <span id="toastText">Berhasil disimpan</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== FIREBASE APP + ANALYTICS + REALTIME DB ======================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-analytics.js";
+        import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAw1hZK6K6pKb_liDQzZWBeXqCLJ0Izr0s",
+            authDomain: "absensi-ajs-ee7fe.firebaseapp.com",
+            projectId: "absensi-ajs-ee7fe",
+            storageBucket: "absensi-ajs-ee7fe.firebasestorage.app",
+            messagingSenderId: "731118650687",
+            appId: "1:731118650687:web:c3d8501a1b26d25245bf8a",
+            measurementId: "G-G1F1QBX97M"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const db = getDatabase(app);
+
+        const DB_PATH = "cv_ard_jaya_sempurna/state_v1";
+        let isApplyingRemoteState = false;
+
+        window.firebaseApp = app;
+        window.firebaseAnalytics = analytics;
+        window.firebaseDB = db;
+
+        window.syncStateToRTDB = function (currentState) {
+            if (!currentState || isApplyingRemoteState) return;
+            set(ref(db, DB_PATH), currentState).catch((err) => {
+                console.error("Gagal sinkron ke Realtime DB:", err);
+            });
+        };
+
+        window.initRealtimeSync = function () {
+            const stateRef = ref(db, DB_PATH);
+            onValue(stateRef, (snapshot) => {
+                const remote = snapshot.val();
+
+                if (!remote || !Array.isArray(remote.employees) || remote.employees.length === 0) {
+                    if (typeof state !== "undefined" && Array.isArray(state.employees) && state.employees.length > 0) {
+                        set(stateRef, state).catch((err) => console.error("Gagal upload state awal:", err));
+                    }
+                    return;
+                }
+
+                isApplyingRemoteState = true;
+                try {
+                    state = {
+                        adminName: remote.adminName || "Admin Utama",
+                        adminPin: String(remote.adminPin || "0000"),
+                        employees: remote.employees,
+                        attendance: Array.isArray(remote.attendance) ? remote.attendance : [],
+                        kasbon: Array.isArray(remote.kasbon) ? remote.kasbon : [],
+                        requests: Array.isArray(remote.requests) ? remote.requests : []
+                    };
+
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+                    if (typeof updateAdminBrandingUI === "function") updateAdminBrandingUI();
+                    if (typeof populateEmployeeSelects === "function") populateEmployeeSelects();
+
+                    if (typeof session !== "undefined") {
+                        if (session.role === "employee" && typeof renderEmployeeAll === "function") {
+                            renderEmployeeAll();
+                        } else if (session.role === "admin" && typeof renderAdminAll === "function") {
+                            renderAdminAll();
+                        }
+                    }
+                } finally {
+                    isApplyingRemoteState = false;
+                }
+            }, (err) => {
+                console.error("Listener Realtime DB error:", err);
+            });
+        };
+    </script>
+
+    <script>
+        /* ===================== STATE & LOCALSTORAGE + RTDB ===================== */
+        const STORAGE_KEY = 'ard_jaya_sempurna_absensi_v1';
+
+        const DEFAULT_STATE = {
+            adminName: 'Admin Utama',
+            adminPin: '0000',
+            employees: [
+                {
+                    id: 'emp-1',
+                    nama: 'RIZKY RAHMANSYAH UMAR',
+                    pin: '1234',
+                    uangHarian: 100000,
+                    uangLembur: 20000
+                }
+            ],
+            attendance: [],
+            kasbon: [],
+            requests: []
+        };
+
+        let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        let session = { role: null, employeeId: null };
+        let clockTimer = null;
+
+        function loadDB() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.employees) && parsed.employees.length > 0) {
+                        state = {
+                            adminName: parsed.adminName || 'Admin Utama',
+                            adminPin: parsed.adminPin || '0000',
+                            employees: parsed.employees,
+                            attendance: Array.isArray(parsed.attendance) ? parsed.attendance : [],
+                            kasbon: Array.isArray(parsed.kasbon) ? parsed.kasbon : [],
+                            requests: Array.isArray(parsed.requests) ? parsed.requests : []
+                        };
+                    }
+                } else {
+                    saveDB();
+                }
+            } catch (e) {
+                console.error('Gagal memuat data:', e);
+            }
+        }
+
+        function saveDB() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                if (typeof window.syncStateToRTDB === 'function') {
+                    window.syncStateToRTDB(state);
+                }
+            } catch (e) {
+                showToast('Gagal menyimpan data ke memori perangkat.', 'error');
+            }
+        }
+
+        /* ===================== UTILITAS UMUM ===================== */
+        function formatRupiah(angka) {
+            return 'Rp ' + (Number(angka) || 0).toLocaleString('id-ID');
+        }
+
+        function getTodayISO() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function getCurrentTimeHM() {
+            const now = new Date();
+            return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        }
+
+        function getCurrentTimeHMS() {
+            const now = new Date();
+            return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+        }
+
+        function formatTanggalIndo(isoDate) {
+            if (!isoDate) return '-';
+            const bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+            const [y, m, d] = isoDate.split('-');
+            return `${parseInt(d, 10)} ${bulan[parseInt(m, 10) - 1]} ${y}`;
+        }
+
+        function formatBulanIndo(ym) {
+            if (!ym) return '-';
+            const bulan = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            const [y, m] = ym.split('-');
+            return `${bulan[parseInt(m, 10) - 1]} ${y}`;
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, s => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[s]));
+        }
+
+        function showToast(message, type = 'success') {
+            const box = document.getElementById('toastBox');
+            const inner = document.getElementById('toastInner');
+            const icon = document.getElementById('toastIcon');
+            const text = document.getElementById('toastText');
+
+            text.textContent = message;
+            if (type === 'error') {
+                inner.className = 'bg-rose-600 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2';
+                icon.setAttribute('data-lucide', 'alert-circle');
+            } else {
+                inner.className = 'bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2';
+                icon.setAttribute('data-lucide', 'check-circle-2');
+            }
+            box.classList.remove('hidden');
+            lucide.createIcons();
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 2600);
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function togglePassword(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (!input || !icon) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.setAttribute('data-lucide', 'eye-off');
+            } else {
+                input.type = 'password';
+                icon.setAttribute('data-lucide', 'eye');
+            }
+            lucide.createIcons();
+        }
+
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirmTitle').textContent = title;
+            document.getElementById('confirmMessage').textContent = message;
+            const btn = document.getElementById('confirmActionBtn');
+            btn.onclick = () => {
+                closeModal('confirmModal');
+                onConfirm();
+            };
+            openModal('confirmModal');
+            lucide.createIcons();
+        }
+
+        function copyTextToClipboard(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg || 'Laporan berhasil disalin ke clipboard!');
+            } catch (e) {
+                showToast('Gagal menyalin teks.', 'error');
+            }
+            document.body.removeChild(ta);
+        }
+
+        /* ===================== HITUNGAN GAJI ===================== */
+        function calculateEmployeePayroll(empId, ym) {
+            const emp = state.employees.find(e => e.id === empId);
+            if (!emp) return { hadir: 0, lemburJam: 0, uangHarian: 0, uangLembur: 0, kasbon: 0, gajiBersih: 0 };
+
+            const atts = state.attendance.filter(a => a.employeeId === empId && a.tanggal.startsWith(ym));
+            const kabs = state.kasbon.filter(k => k.employeeId === empId && k.tanggal.startsWith(ym));
+
+            const hadir = atts.filter(a => a.status === 'Hadir').length;
+            const lemburJam = atts.reduce((sum, a) => sum + (Number(a.jamLembur) || 0), 0);
+            const kasbon = kabs.reduce((sum, k) => sum + (Number(k.nominal) || 0), 0);
+
+            const uangHarian = hadir * (Number(emp.uangHarian) || 0);
+            const uangLembur = lemburJam * (Number(emp.uangLembur) || 0);
+            const gajiBersih = Math.max(0, uangHarian + uangLembur - kasbon);
+
+            return { hadir, lemburJam, uangHarian, uangLembur, kasbon, gajiBersih };
+        }
+
+        /* ===================== LOGIN & NAVIGASI ===================== */
+        function updateAdminBrandingUI() {
+            const name = state.adminName || 'Admin Utama';
+            document.getElementById('loginAdminNameDisplay').textContent = name;
+            document.getElementById('adminHeaderName').textContent = name;
+
+            const hintBox = document.getElementById('demoHintBox');
+            const defaultEmp = state.employees.find(e => e.id === 'emp-1');
+            const isDefault = state.adminPin === '0000' && (!defaultEmp || defaultEmp.pin === '1234');
+            hintBox.classList.toggle('hidden', !isDefault);
+        }
+
+        function populateEmployeeSelects() {
+            const loginSel = document.getElementById('loginEmpSelect');
+            const attSel = document.getElementById('admAttEmp');
+            const kabSel = document.getElementById('admKasbonEmp');
+
+            const options = state.employees.map(e =>
+                `<option value="${e.id}">${escapeHtml(e.nama)}</option>`
+            ).join('');
+
+            if (loginSel) loginSel.innerHTML = options || '<option value="">Belum ada karyawan</option>';
+            if (attSel) attSel.innerHTML = options;
+            if (kabSel) kabSel.innerHTML = options;
+        }
+
+        function switchLoginRole(role) {
+            const btnEmp = document.getElementById('tabBtnKaryawan');
+            const btnAdm = document.getElementById('tabBtnAdmin');
+            const formEmp = document.getElementById('formLoginEmployee');
+            const formAdm = document.getElementById('formLoginAdmin');
+            hideLoginError();
+
+            if (role === 'employee') {
+                btnEmp.className = 'py-3.5 text-xs font-bold tracking-wider uppercase transition-all text-[#0B2C5C] border-b-[3px] border-[#0B2C5C]';
+                btnAdm.className = 'py-3.5 text-xs font-bold tracking-wider uppercase transition-all text-[#64748B] border-b-[3px] border-transparent hover:text-[#0B2C5C]';
+                formEmp.classList.remove('hidden');
+                formAdm.classList.add('hidden');
+            } else {
+                btnAdm.className = 'py-3.5 text-xs font-bold tracking-wider uppercase transition-all text-[#0B2C5C] border-b-[3px] border-[#0B2C5C]';
+                btnEmp.className = 'py-3.5 text-xs font-bold tracking-wider uppercase transition-all text-[#64748B] border-b-[3px] border-transparent hover:text-[#0B2C5C]';
+                formAdm.classList.remove('hidden');
+                formEmp.classList.add('hidden');
+            }
+            lucide.createIcons();
+        }
+
+        function showLoginError(msg) {
+            const box = document.getElementById('loginErrorBox');
+            document.getElementById('loginErrorText').textContent = msg;
+            box.classList.remove('hidden', 'animate-shake');
+            void box.offsetWidth;
+            box.classList.add('animate-shake');
+            lucide.createIcons();
+        }
+
+        function hideLoginError() {
+            document.getElementById('loginErrorBox').classList.add('hidden');
+        }
+
+        function handleEmployeeLogin(e) {
+            e.preventDefault();
+            const empId = document.getElementById('loginEmpSelect').value;
+            const pin = document.getElementById('loginEmpPin').value.trim();
+            const emp = state.employees.find(x => x.id === empId);
+
+            if (!emp || emp.pin !== pin) {
+                showLoginError('PIN Karyawan salah! Silakan periksa kembali.');
+                return;
+            }
+            hideLoginError();
+            session = { role: 'employee', employeeId: emp.id };
+            document.getElementById('loginEmpPin').value = '';
+            document.getElementById('loginView').classList.add('hidden');
+            document.getElementById('adminView').classList.add('hidden');
+            document.getElementById('employeeView').classList.remove('hidden');
+
+            startLiveClock();
+            switchEmpTab('beranda');
+            renderEmployeeAll();
+            showToast(`Selamat datang, ${emp.nama}`);
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const pin = document.getElementById('loginAdminPin').value.trim();
+            if (pin !== state.adminPin) {
+                showLoginError('PIN Admin salah! Silakan coba lagi.');
+                return;
+            }
+            hideLoginError();
+            session = { role: 'admin', employeeId: null };
+            document.getElementById('loginAdminPin').value = '';
+            document.getElementById('loginView').classList.add('hidden');
+            document.getElementById('employeeView').classList.add('hidden');
+            document.getElementById('adminView').classList.remove('hidden');
+
+            switchAdmTab('rekap');
+            renderAdminAll();
+            showToast(`Masuk sebagai ${state.adminName}`);
+        }
+
+        function logout() {
+            session = { role: null, employeeId: null };
+            if (clockTimer) clearInterval(clockTimer);
+            document.getElementById('employeeView').classList.add('hidden');
+            document.getElementById('adminView').classList.add('hidden');
+            document.getElementById('loginView').classList.remove('hidden');
+            hideLoginError();
+            updateAdminBrandingUI();
+            populateEmployeeSelects();
+            showToast('Anda telah keluar dari akun.');
+        }
+
+        function startLiveClock() {
+            if (clockTimer) clearInterval(clockTimer);
+            const update = () => {
+                const el = document.getElementById('empLiveClock');
+                if (el) el.textContent = getCurrentTimeHMS();
+                const dateEl = document.getElementById('empTodayDateText');
+                if (dateEl) dateEl.textContent = formatTanggalIndo(getTodayISO());
+            };
+            update();
+            clockTimer = setInterval(update, 1000);
+        }
+
+        /* ===================== FITUR KARYAWAN ===================== */
+        function switchEmpTab(tab) {
+            const tabs = ['beranda', 'riwayat', 'ajukan'];
+            tabs.forEach(t => {
+                document.getElementById(`empTab${t.charAt(0).toUpperCase() + t.slice(1)}`).classList.toggle('hidden', t !== tab);
+                const nav = document.getElementById(`navEmp${t.charAt(0).toUpperCase() + t.slice(1)}`);
+                if (t === tab) {
+                    nav.className = 'flex-1 flex flex-col items-center gap-1 py-1 text-[#0B2C5C] font-bold';
+                } else {
+                    nav.className = 'flex-1 flex flex-col items-center gap-1 py-1 text-[#8A94A6] font-semibold';
+                }
+            });
+            lucide.createIcons();
+        }
+
+        function renderEmployeeAll() {
+            const emp = state.employees.find(e => e.id === session.employeeId);
+            if (!emp) return;
+
+            document.getElementById('empHeaderName').textContent = emp.nama;
+            const ym = document.getElementById('empFilterMonth').value || getTodayISO().substring(0, 7);
+            document.getElementById('empHistoryMonthLabel').textContent = formatBulanIndo(ym);
+
+            const today = getTodayISO();
+            const todayAtt = state.attendance.find(a => a.employeeId === emp.id && a.tanggal === today);
+            const banner = document.getElementById('empTodayStatusBanner');
+            const btn = document.getElementById('btnEmpClockAction');
+            const inEl = document.getElementById('empTodayInTime');
+            const inNote = document.getElementById('empTodayInNote');
+            const outEl = document.getElementById('empTodayOutTime');
+            const outNote = document.getElementById('empTodayOutNote');
+
+            if (!todayAtt) {
+                banner.className = 'mt-4 rounded-2xl p-3 bg-indigo-50 border border-indigo-100 text-xs font-semibold text-indigo-800';
+                banner.textContent = 'Anda belum melakukan Absen Masuk hari ini.';
+                btn.disabled = false;
+                btn.className = 'w-full py-4 rounded-2xl font-extrabold text-sm text-white shadow-lg transition active:scale-[0.98] flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700';
+                btn.innerHTML = '<i data-lucide="log-in" class="w-5 h-5"></i><span>ABSEN MASUK</span>';
+                inEl.textContent = '--:--';
+                inNote.textContent = 'Belum absen';
+                outEl.textContent = '--:--';
+                outNote.textContent = 'Belum pulang';
+            } else if (todayAtt.status !== 'Hadir') {
+                banner.className = 'mt-4 rounded-2xl p-3 bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800';
+                banner.textContent = `Status hari ini: ${todayAtt.status} (${todayAtt.catatan || 'Disetujui Admin'}).`;
+                btn.disabled = true;
+                btn.className = 'w-full py-4 rounded-2xl font-extrabold text-sm text-slate-500 bg-slate-200 cursor-not-allowed flex items-center justify-center gap-2';
+                btn.innerHTML = `<i data-lucide="info" class="w-5 h-5"></i><span>${todayAtt.status.toUpperCase()}</span>`;
+                inEl.textContent = '--:--';
+                inNote.textContent = todayAtt.status;
+                outEl.textContent = '--:--';
+                outNote.textContent = '-';
+            } else {
+                const isLate = todayAtt.clockIn && todayAtt.clockIn > '08:00';
+                inEl.textContent = todayAtt.clockIn || 'Manual';
+                inNote.textContent = isLate ? 'Terlambat (> 08:00)' : 'Tepat Waktu';
+                inNote.className = isLate ? 'text-[10px] font-bold text-rose-600 mt-0.5' : 'text-[10px] font-bold text-emerald-600 mt-0.5';
+
+                if (!todayAtt.clockOut) {
+                    banner.className = isLate
+                        ? 'mt-4 rounded-2xl p-3 bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-800'
+                        : 'mt-4 rounded-2xl p-3 bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800';
+                    banner.textContent = isLate
+                        ? `Sudah Absen Masuk (${todayAtt.clockIn}) — Terlambat melewati 08:00.`
+                        : `Sudah Absen Masuk (${todayAtt.clockIn}) — Tepat waktu!`;
+                    btn.disabled = false;
+                    btn.className = 'w-full py-4 rounded-2xl font-extrabold text-sm text-white shadow-lg transition active:scale-[0.98] flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700';
+                    btn.innerHTML = '<i data-lucide="log-out" class="w-5 h-5"></i><span>ABSEN PULANG</span>';
+                    outEl.textContent = '--:--';
+                    outNote.textContent = 'Belum pulang';
+                    outNote.className = 'text-[10px] font-semibold text-slate-500 mt-0.5';
+                } else {
+                    const isOvertime = todayAtt.clockOut > '16:00';
+                    banner.className = 'mt-4 rounded-2xl p-3 bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800';
+                    banner.textContent = isOvertime
+                        ? `Absensi selesai (${todayAtt.clockIn} - ${todayAtt.clockOut}). Pulang lewat 16:00 (potensi lembur).`
+                        : `Absensi hari ini lengkap (${todayAtt.clockIn} - ${todayAtt.clockOut}). Terima kasih!`;
+                    btn.disabled = true;
+                    btn.className = 'w-full py-4 rounded-2xl font-extrabold text-sm text-emerald-700 bg-emerald-100 cursor-not-allowed flex items-center justify-center gap-2';
+                    btn.innerHTML = '<i data-lucide="check-circle-2" class="w-5 h-5"></i><span>ABSENSI SELESAI</span>';
+                    outEl.textContent = todayAtt.clockOut;
+                    outNote.textContent = isOvertime ? 'Lewat 16:00 (Lembur)' : 'Selesai';
+                    outNote.className = isOvertime ? 'text-[10px] font-bold text-indigo-600 mt-0.5' : 'text-[10px] font-bold text-emerald-600 mt-0.5';
+                }
+            }
+
+            const sum = calculateEmployeePayroll(emp.id, ym);
+            document.getElementById('empSumGajiBersih').textContent = formatRupiah(sum.gajiBersih);
+            document.getElementById('empSumHadir').textContent = `${sum.hadir} Hari`;
+            document.getElementById('empSumLembur').textContent = `${sum.lemburJam} Jam`;
+            document.getElementById('empSumKasbon').textContent = formatRupiah(sum.kasbon);
+            document.getElementById('empRateHarian').textContent = formatRupiah(emp.uangHarian);
+            document.getElementById('empRateLembur').textContent = formatRupiah(emp.uangLembur);
+
+            const attList = state.attendance
+                .filter(a => a.employeeId === emp.id && a.tanggal.startsWith(ym))
+                .sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+            const attContainer = document.getElementById('empAttendanceList');
+            if (attList.length === 0) {
+                attContainer.innerHTML = '<div class="bg-white border border-slate-100 rounded-2xl p-6 text-center text-xs text-slate-400">Belum ada riwayat absensi di bulan ini.</div>';
+            } else {
+                attContainer.innerHTML = attList.map(a => {
+                    const badgeClass = a.status === 'Hadir' ? 'bg-emerald-100 text-emerald-700'
+                        : a.status === 'Izin' ? 'bg-blue-100 text-blue-700'
+                        : a.status === 'Sakit' ? 'bg-amber-100 text-amber-700'
+                        : 'bg-rose-100 text-rose-700';
+                    return `
+                        <div class="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-xs flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <div class="text-xs font-extrabold text-slate-800">${formatTanggalIndo(a.tanggal)}</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">
+                                    Masuk: <b>${a.clockIn || '-'}</b> • Pulang: <b>${a.clockOut || '-'}</b>
+                                    ${Number(a.jamLembur) > 0 ? ` • <span class="text-indigo-600 font-bold">Lembur ${a.jamLembur}j</span>` : ''}
+                                </div>
+                                ${a.catatan ? `<div class="text-[10px] text-slate-400 mt-0.5 truncate">${escapeHtml(a.catatan)}</div>` : ''}
+                            </div>
+                            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0 ${badgeClass}">${a.status}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const kabList = state.kasbon
+                .filter(k => k.employeeId === emp.id && k.tanggal.startsWith(ym))
+                .sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+            const kabContainer = document.getElementById('empKasbonList');
+            if (kabList.length === 0) {
+                kabContainer.innerHTML = '<div class="bg-white border border-slate-100 rounded-2xl p-5 text-center text-xs text-slate-400">Tidak ada catatan kasbon/potongan di bulan ini.</div>';
+            } else {
+                kabContainer.innerHTML = kabList.map(k => `
+                    <div class="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-xs flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-slate-800">${escapeHtml(k.keterangan)}</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">${formatTanggalIndo(k.tanggal)}</div>
+                        </div>
+                        <div class="text-xs font-extrabold text-rose-600 shrink-0">-${formatRupiah(k.nominal)}</div>
+                    </div>
+                `).join('');
+            }
+
+            const reqList = state.requests
+                .filter(r => r.employeeId === emp.id)
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            const reqContainer = document.getElementById('empRequestList');
+            if (reqList.length === 0) {
+                reqContainer.innerHTML = '<div class="bg-white border border-slate-100 rounded-2xl p-5 text-center text-xs text-slate-400">Belum ada pengajuan lembur atau izin.</div>';
+            } else {
+                reqContainer.innerHTML = reqList.map(r => {
+                    const stClass = r.statusPengajuan === 'Disetujui' ? 'bg-emerald-100 text-emerald-700'
+                        : r.statusPengajuan === 'Ditolak' ? 'bg-rose-100 text-rose-700'
+                        : 'bg-amber-100 text-amber-800';
+                    return `
+                        <div class="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-xs flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <div class="text-xs font-extrabold text-slate-800">${r.jenis}${r.jenis === 'Lembur' ? ` (${r.jamLembur} Jam)` : ''}</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">${formatTanggalIndo(r.tanggal)} • ${escapeHtml(r.catatan)}</div>
+                            </div>
+                            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0 ${stClass}">${r.statusPengajuan}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            lucide.createIcons();
+        }
+
+        function handleEmpClockAction() {
+            const emp = state.employees.find(e => e.id === session.employeeId);
+            if (!emp) return;
+            const today = getTodayISO();
+            const nowHM = getCurrentTimeHM();
+            let rec = state.attendance.find(a => a.employeeId === emp.id && a.tanggal === today);
+
+            if (!rec) {
+                const isLate = nowHM > '08:00';
+                state.attendance.push({
+                    id: 'att-' + Date.now(),
+                    employeeId: emp.id,
+                    tanggal: today,
+                    status: 'Hadir',
+                    clockIn: nowHM,
+                    clockOut: '',
+                    jamLembur: 0,
+                    catatan: isLate ? 'Absen masuk (Terlambat)' : 'Absen masuk tepat waktu'
+                });
+                saveDB();
+                renderEmployeeAll();
+                showToast(isLate ? `Absen masuk tercatat (${nowHM}) - Terlambat.` : `Absen masuk berhasil (${nowHM})!`);
+            } else if (!rec.clockOut) {
+                rec.clockOut = nowHM;
+                const isOvertime = nowHM > '16:00';
+                saveDB();
+                renderEmployeeAll();
+                showToast(isOvertime ? `Absen pulang tercatat (${nowHM}). Lewat 16:00 (potensi lembur).` : `Absen pulang berhasil (${nowHM})!`);
+            }
+        }
+
+        function toggleReqOvertimeField() {
+            const type = document.getElementById('reqType').value;
+            document.getElementById('reqHoursGroup').classList.toggle('hidden', type !== 'Lembur');
+        }
+
+        function submitEmpRequest(e) {
+            e.preventDefault();
+            const emp = state.employees.find(x => x.id === session.employeeId);
+            if (!emp) return;
+            const jenis = document.getElementById('reqType').value;
+            const tanggal = document.getElementById('reqDate').value;
+            const jamLembur = jenis === 'Lembur' ? (parseFloat(document.getElementById('reqHours').value) || 0) : 0;
+            const catatan = document.getElementById('reqNote').value.trim();
+
+            state.requests.push({
+                id: 'req-' + Date.now(),
+                employeeId: emp.id,
+                tanggal,
+                jenis,
+                jamLembur,
+                catatan,
+                statusPengajuan: 'Menunggu',
+                createdAt: Date.now()
+            });
+            saveDB();
+            document.getElementById('reqNote').value = '';
+            renderEmployeeAll();
+            showToast('Pengajuan berhasil dikirim ke Admin!');
+        }
+
+        function openEmpChangePinModal() {
+            document.getElementById('empOldPin').value = '';
+            document.getElementById('empNewPin').value = '';
+            document.getElementById('empConfirmPin').value = '';
+            openModal('empChangePinModal');
+            lucide.createIcons();
+        }
+
+        function saveEmpOwnPin(e) {
+            e.preventDefault();
+            const emp = state.employees.find(x => x.id === session.employeeId);
+            if (!emp) return;
+            const oldPin = document.getElementById('empOldPin').value.trim();
+            const newPin = document.getElementById('empNewPin').value.trim();
+            const confPin = document.getElementById('empConfirmPin').value.trim();
+
+            if (oldPin !== emp.pin) {
+                showToast('PIN lama yang Anda masukkan salah!', 'error');
+                return;
+            }
+            if (newPin !== confPin) {
+                showToast('Konfirmasi PIN baru tidak cocok!', 'error');
+                return;
+            }
+            emp.pin = newPin;
+            saveDB();
+            updateAdminBrandingUI();
+            closeModal('empChangePinModal');
+            showToast('PIN Anda berhasil diperbarui!');
+        }
+
+        /* ===================== FITUR ADMIN ===================== */
+        function switchAdmTab(tab) {
+            const tabs = ['rekap', 'validasi', 'absensi', 'karyawan'];
+            tabs.forEach(t => {
+                document.getElementById(`admTab${t.charAt(0).toUpperCase() + t.slice(1)}`).classList.toggle('hidden', t !== tab);
+                const nav = document.getElementById(`navAdm${t.charAt(0).toUpperCase() + t.slice(1)}`);
+                if (t === tab) {
+                    nav.className = 'flex-1 flex flex-col items-center gap-1 py-1 text-[#0B2C5C] font-bold relative';
+                } else {
+                    nav.className = 'flex-1 flex flex-col items-center gap-1 py-1 text-[#8A94A6] font-semibold relative';
+                }
+            });
+            lucide.createIcons();
+        }
+
+        function renderAdminAll() {
+            const ym = document.getElementById('admFilterMonth').value || getTodayISO().substring(0, 7);
+            populateEmployeeSelects();
+
+            let totalGajiAll = 0, totalHadirAll = 0, totalLemburAll = 0, totalKasbonAll = 0;
+            const rekapHtml = state.employees.map(emp => {
+                const s = calculateEmployeePayroll(emp.id, ym);
+                totalGajiAll += s.gajiBersih;
+                totalHadirAll += s.hadir;
+                totalLemburAll += s.lemburJam;
+                totalKasbonAll += s.kasbon;
+
+                return `
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="text-sm font-extrabold text-slate-900">${escapeHtml(emp.nama)}</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">Hadir: <b>${s.hadir} hari</b> • Lembur: <b>${s.lemburJam} jam</b></div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-[10px] font-semibold text-slate-400">Gaji Bersih</div>
+                                <div class="text-sm font-extrabold text-indigo-700">${formatRupiah(s.gajiBersih)}</div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 bg-slate-50 rounded-2xl p-2.5 text-center text-[11px]">
+                            <div>
+                                <div class="text-slate-400 text-[10px]">Uang Harian</div>
+                                <div class="font-bold text-slate-700">${formatRupiah(s.uangHarian)}</div>
+                            </div>
+                            <div>
+                                <div class="text-slate-400 text-[10px]">Uang Lembur</div>
+                                <div class="font-bold text-slate-700">${formatRupiah(s.uangLembur)}</div>
+                            </div>
+                            <div>
+                                <div class="text-slate-400 text-[10px]">Kasbon</div>
+                                <div class="font-bold text-rose-600">-${formatRupiah(s.kasbon)}</div>
+                            </div>
+                        </div>
+                        <button type="button" onclick="copySingleWhatsApp('${emp.id}')"
+                            class="w-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                            Salin Slip WhatsApp
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('admTotalGajiAll').textContent = formatRupiah(totalGajiAll);
+            document.getElementById('admTotalHadirAll').textContent = `${totalHadirAll} Hari`;
+            document.getElementById('admTotalLemburAll').textContent = `${totalLemburAll} Jam`;
+            document.getElementById('admTotalKasbonAll').textContent = formatRupiah(totalKasbonAll);
+            document.getElementById('admRekapList').innerHTML = rekapHtml || '<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-400">Belum ada data karyawan.</div>';
+
+            const pending = state.requests.filter(r => r.statusPengajuan === 'Menunggu').sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            const processed = state.requests.filter(r => r.statusPengajuan !== 'Menunggu').sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 15);
+
+            document.getElementById('admPendingCountBadge').textContent = `${pending.length} Menunggu`;
+            document.getElementById('navAdmPendingDot').classList.toggle('hidden', pending.length === 0);
+
+            document.getElementById('admPendingList').innerHTML = pending.length === 0
+                ? '<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-400 border border-slate-100">Tidak ada pengajuan yang menunggu validasi.</div>'
+                : pending.map(r => {
+                    const emp = state.employees.find(e => e.id === r.employeeId);
+                    return `
+                        <div class="bg-white rounded-3xl p-4 shadow-sm border border-amber-200 space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="text-xs font-extrabold text-slate-900">${escapeHtml(emp ? emp.nama : 'Karyawan')}</div>
+                                    <div class="text-[11px] font-semibold text-indigo-700 mt-0.5">${r.jenis}${r.jenis === 'Lembur' ? ` (${r.jamLembur} Jam)` : ''} • ${formatTanggalIndo(r.tanggal)}</div>
+                                    <div class="text-[11px] text-slate-500 mt-1 italic">"${escapeHtml(r.catatan)}"</div>
+                                </div>
+                                <span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full shrink-0">Menunggu</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" onclick="processRequest('${r.id}', 'Ditolak')"
+                                    class="bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold py-2.5 rounded-xl transition">Tolak</button>
+                                <button type="button" onclick="processRequest('${r.id}', 'Disetujui')"
+                                    class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-xl transition">Terima</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            document.getElementById('admProcessedList').innerHTML = processed.length === 0
+                ? '<div class="text-center text-xs text-slate-400 py-3">Belum ada riwayat pengajuan diproses.</div>'
+                : processed.map(r => {
+                    const emp = state.employees.find(e => e.id === r.employeeId);
+                    const cls = r.statusPengajuan === 'Disetujui' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700';
+                    return `
+                        <div class="bg-white rounded-2xl p-3 border border-slate-100 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-xs font-bold text-slate-800 truncate">${escapeHtml(emp ? emp.nama : '-')}</div>
+                                <div class="text-[10px] text-slate-500">${r.jenis}${r.jenis === 'Lembur' ? ` ${r.jamLembur}j` : ''} • ${formatTanggalIndo(r.tanggal)}</div>
+                            </div>
+                            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full shrink-0 ${cls}">${r.statusPengajuan}</span>
+                        </div>
+                    `;
+                }).join('');
+
+            const kasbonBulan = state.kasbon.filter(k => k.tanggal.startsWith(ym)).sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+            document.getElementById('admKasbonHistoryList').innerHTML = kasbonBulan.length === 0
+                ? '<div class="bg-white rounded-2xl p-5 text-center text-xs text-slate-400 border border-slate-100">Belum ada kasbon/potongan bulan ini.</div>'
+                : kasbonBulan.map(k => {
+                    const emp = state.employees.find(e => e.id === k.employeeId);
+                    return `
+                        <div class="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-xs flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <div class="text-xs font-extrabold text-slate-800 truncate">${escapeHtml(emp ? emp.nama : '-')}</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">${formatTanggalIndo(k.tanggal)} • ${escapeHtml(k.keterangan)}</div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span class="text-xs font-extrabold text-rose-600">-${formatRupiah(k.nominal)}</span>
+                                <button type="button" onclick="confirmDeleteKasbon('${k.id}')" class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            document.getElementById('admEmployeeList').innerHTML = state.employees.map(emp => `
+                <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(emp.nama)}</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Harian: <b>${formatRupiah(emp.uangHarian)}</b></div>
+                        <div class="text-[11px] text-slate-500">Lembur: <b>${formatRupiah(emp.uangLembur)}/jam</b></div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="openEmployeeModal('${emp.id}')" class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
+                            <i data-lucide="pencil" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" onclick="confirmDeleteEmployee('${emp.id}')" class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function processRequest(reqId, decision) {
+            const req = state.requests.find(r => r.id === reqId);
+            if (!req) return;
+            req.statusPengajuan = decision;
+
+            if (decision === 'Disetujui') {
+                let att = state.attendance.find(a => a.employeeId === req.employeeId && a.tanggal === req.tanggal);
+                if (req.jenis === 'Lembur') {
+                    if (att) {
+                        att.jamLembur = (Number(att.jamLembur) || 0) + (Number(req.jamLembur) || 0);
+                        att.catatan = (att.catatan ? att.catatan + ' | ' : '') + `Lembur disetujui: ${req.catatan}`;
+                    } else {
+                        state.attendance.push({
+                            id: 'att-' + Date.now(),
+                            employeeId: req.employeeId,
+                            tanggal: req.tanggal,
+                            status: 'Hadir',
+                            clockIn: '08:00',
+                            clockOut: '16:00',
+                            jamLembur: Number(req.jamLembur) || 0,
+                            catatan: `Lembur disetujui: ${req.catatan}`
+                        });
+                    }
+                } else {
+                    if (att) {
+                        att.status = req.jenis;
+                        att.catatan = req.catatan;
+                    } else {
+                        state.attendance.push({
+                            id: 'att-' + Date.now(),
+                            employeeId: req.employeeId,
+                            tanggal: req.tanggal,
+                            status: req.jenis,
+                            clockIn: '',
+                            clockOut: '',
+                            jamLembur: 0,
+                            catatan: req.catatan
+                        });
+                    }
+                }
+            }
+
+            saveDB();
+            renderAdminAll();
+            showToast(`Pengajuan telah ${decision.toLowerCase()}.`);
+        }
+
+        function saveAdminAttendance(e) {
+            e.preventDefault();
+            const employeeId = document.getElementById('admAttEmp').value;
+            const tanggal = document.getElementById('admAttDate').value;
+            const status = document.getElementById('admAttStatus').value;
+            const jamLembur = parseFloat(document.getElementById('admAttLembur').value) || 0;
+            const catatan = document.getElementById('admAttNote').value.trim();
+
+            let att = state.attendance.find(a => a.employeeId === employeeId && a.tanggal === tanggal);
+            if (att) {
+                att.status = status;
+                att.jamLembur = jamLembur;
+                if (catatan) att.catatan = catatan;
+            } else {
+                state.attendance.push({
+                    id: 'att-' + Date.now(),
+                    employeeId,
+                    tanggal,
+                    status,
+                    clockIn: status === 'Hadir' ? '08:00' : '',
+                    clockOut: status === 'Hadir' ? '16:00' : '',
+                    jamLembur,
+                    catatan: catatan || 'Input manual Admin'
+                });
+            }
+
+            saveDB();
+            document.getElementById('admAttNote').value = '';
+            document.getElementById('admAttLembur').value = '0';
+            renderAdminAll();
+            showToast('Data absensi berhasil disimpan!');
+        }
+
+        function saveAdminKasbon(e) {
+            e.preventDefault();
+            const employeeId = document.getElementById('admKasbonEmp').value;
+            const tanggal = document.getElementById('admKasbonDate').value;
+            const nominal = parseInt(document.getElementById('admKasbonAmount').value, 10) || 0;
+            const keterangan = document.getElementById('admKasbonNote').value.trim();
+
+            state.kasbon.push({
+                id: 'kab-' + Date.now(),
+                employeeId,
+                tanggal,
+                nominal,
+                keterangan
+            });
+            saveDB();
+            document.getElementById('admKasbonAmount').value = '';
+            document.getElementById('admKasbonNote').value = '';
+            renderAdminAll();
+            showToast('Kasbon / potongan berhasil dicatat!');
+        }
+
+        function confirmDeleteKasbon(id) {
+            openConfirmModal('Hapus Kasbon', 'Yakin ingin menghapus catatan kasbon/potongan ini?', () => {
+                state.kasbon = state.kasbon.filter(k => k.id !== id);
+                saveDB();
+                renderAdminAll();
+                showToast('Data kasbon berhasil dihapus.');
+            });
+        }
+
+        function openEmployeeModal(empId = '') {
+            document.getElementById('editEmpId').value = empId;
+            if (empId) {
+                const emp = state.employees.find(e => e.id === empId);
+                if (!emp) return;
+                document.getElementById('empModalTitle').textContent = 'Ubah Data Karyawan';
+                document.getElementById('empNameInput').value = emp.nama;
+                document.getElementById('empHarianInput').value = emp.uangHarian;
+                document.getElementById('empLemburInput').value = emp.uangLembur;
+                document.getElementById('empPinInput').value = emp.pin;
+            } else {
+                document.getElementById('empModalTitle').textContent = 'Tambah Karyawan Baru';
+                document.getElementById('empNameInput').value = '';
+                document.getElementById('empHarianInput').value = 100000;
+                document.getElementById('empLemburInput').value = 20000;
+                document.getElementById('empPinInput').value = '1234';
+            }
+            openModal('employeeModal');
+            lucide.createIcons();
+        }
+
+        function saveEmployeeForm(e) {
+            e.preventDefault();
+            const id = document.getElementById('editEmpId').value;
+            const nama = document.getElementById('empNameInput').value.trim().toUpperCase();
+            const uangHarian = parseInt(document.getElementById('empHarianInput').value, 10) || 0;
+            const uangLembur = parseInt(document.getElementById('empLemburInput').value, 10) || 0;
+            const pin = document.getElementById('empPinInput').value.trim();
+
+            if (id) {
+                const emp = state.employees.find(x => x.id === id);
+                if (emp) {
+                    emp.nama = nama;
+                    emp.uangHarian = uangHarian;
+                    emp.uangLembur = uangLembur;
+                    emp.pin = pin;
+                }
+                showToast('Data karyawan berhasil diperbarui!');
+            } else {
+                state.employees.push({
+                    id: 'emp-' + Date.now(),
+                    nama,
+                    pin,
+                    uangHarian,
+                    uangLembur
+                });
+                showToast('Karyawan baru berhasil ditambahkan!');
+            }
+            saveDB();
+            updateAdminBrandingUI();
+            closeModal('employeeModal');
+            renderAdminAll();
+        }
+
+        function confirmDeleteEmployee(empId) {
+            if (state.employees.length <= 1) {
+                showToast('Minimal harus ada 1 karyawan di sistem.', 'error');
+                return;
+            }
+            openConfirmModal('Hapus Karyawan', 'Menghapus karyawan juga akan menghapus data absensi & kasbon terkait. Lanjutkan?', () => {
+                state.employees = state.employees.filter(e => e.id !== empId);
+                state.attendance = state.attendance.filter(a => a.employeeId !== empId);
+                state.kasbon = state.kasbon.filter(k => k.employeeId !== empId);
+                state.requests = state.requests.filter(r => r.employeeId !== empId);
+                saveDB();
+                renderAdminAll();
+                showToast('Karyawan berhasil dihapus.');
+            });
+        }
+
+        /* ===================== PENGATURAN ADMIN ===================== */
+        function openAdminSettingsModal() {
+            document.getElementById('settingAdminName').value = state.adminName || 'Admin Utama';
+            document.getElementById('admOldPin').value = '';
+            document.getElementById('admNewPin').value = '';
+            document.getElementById('admConfirmPin').value = '';
+            openModal('adminSettingsModal');
+            lucide.createIcons();
+        }
+
+        function saveAdminProfile(e) {
+            e.preventDefault();
+            const newName = document.getElementById('settingAdminName').value.trim();
+            if (!newName) return;
+            state.adminName = newName;
+            saveDB();
+            updateAdminBrandingUI();
+            showToast('Nama Admin berhasil disimpan!');
+        }
+
+        function saveAdminPassword(e) {
+            e.preventDefault();
+            const oldPin = document.getElementById('admOldPin').value.trim();
+            const newPin = document.getElementById('admNewPin').value.trim();
+            const confPin = document.getElementById('admConfirmPin').value.trim();
+
+            if (oldPin !== state.adminPin) {
+                showToast('PIN Admin lama salah!', 'error');
+                return;
+            }
+            if (newPin !== confPin) {
+                showToast('Konfirmasi PIN baru tidak cocok!', 'error');
+                return;
+            }
+            state.adminPin = newPin;
+            saveDB();
+            updateAdminBrandingUI();
+            closeModal('adminSettingsModal');
+            showToast('PIN / Kata Sandi Admin berhasil diubah!');
+        }
+
+        /* ===================== EXPORT CSV & WHATSAPP ===================== */
+        function exportRekapCSV() {
+            const ym = document.getElementById('admFilterMonth').value || getTodayISO().substring(0, 7);
+            const rows = [
+                ['Nama Karyawan', 'Bulan', 'Total Hadir (Hari)', 'Total Lembur (Jam)', 'Uang Harian (Rp)', 'Uang Lembur (Rp)', 'Kasbon/Potongan (Rp)', 'Gaji Bersih (Rp)']
+            ];
+            state.employees.forEach(emp => {
+                const s = calculateEmployeePayroll(emp.id, ym);
+                rows.push([
+                    `"${emp.nama}"`,
+                    ym,
+                    s.hadir,
+                    s.lemburJam,
+                    s.uangHarian,
+                    s.uangLembur,
+                    s.kasbon,
+                    s.gajiBersih
+                ]);
+            });
+            const csv = rows.map(r => r.join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Rekap_Gaji_CV_ARD_JAYA_SEMPURNA_${ym}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('File Excel (CSV) berhasil diunduh!');
+        }
+
+        function copySingleWhatsApp(empId) {
+            const ym = document.getElementById('admFilterMonth').value || getTodayISO().substring(0, 7);
+            const emp = state.employees.find(e => e.id === empId);
+            if (!emp) return;
+            const s = calculateEmployeePayroll(empId, ym);
+            const text =
+`*SLIP GAJI KARYAWAN*
+*CV. ARD JAYA SEMPURNA*
+Bulan: ${formatBulanIndo(ym)}
+----------------------------
+Nama: *${emp.nama}*
+Total Hadir: ${s.hadir} Hari
+Total Lembur: ${s.lemburJam} Jam
+Uang Harian: ${formatRupiah(s.uangHarian)}
+Uang Lembur: ${formatRupiah(s.uangLembur)}
+Kasbon/Potongan: -${formatRupiah(s.kasbon)}
+----------------------------
+*GAJI BERSIH: ${formatRupiah(s.gajiBersih)}*`;
+            copyTextToClipboard(text, `Slip gaji ${emp.nama} disalin untuk WhatsApp!`);
+        }
+
+        function copyAllWhatsApp() {
+            const ym = document.getElementById('admFilterMonth').value || getTodayISO().substring(0, 7);
+            let totalAll = 0;
+            let lines = state.employees.map((emp, idx) => {
+                const s = calculateEmployeePayroll(emp.id, ym);
+                totalAll += s.gajiBersih;
+                return `${idx + 1}. *${emp.nama}*\n   Hadir: ${s.hadir}h | Lembur: ${s.lemburJam}j | Kasbon: -${formatRupiah(s.kasbon)}\n   Gaji Bersih: *${formatRupiah(s.gajiBersih)}*`;
+            }).join('\n\n');
+
+            const text =
+`*REKAP GAJI BULANAN*
+*CV. ARD JAYA SEMPURNA*
+Bulan: ${formatBulanIndo(ym)}
+----------------------------
+${lines}
+----------------------------
+*TOTAL KESELURUHAN: ${formatRupiah(totalAll)}*`;
+            copyTextToClipboard(text, 'Rekap seluruh karyawan disalin untuk WhatsApp!');
+        }
+
+        /* ===================== INISIALISASI ===================== */
+        function updateStatusBarClock() {
+            const el = document.getElementById('statusBarTime');
+            if (el) el.textContent = getCurrentTimeHM();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadDB();
+            if (typeof window.initRealtimeSync === 'function') {
+                window.initRealtimeSync();
+            }
+            const today = getTodayISO();
+            const ym = today.substring(0, 7);
+            document.getElementById('empFilterMonth').value = ym;
+            document.getElementById('admFilterMonth').value = ym;
+            document.getElementById('admAttDate').value = today;
+            document.getElementById('admKasbonDate').value = today;
+            document.getElementById('reqDate').value = today;
+
+            updateStatusBarClock();
+            setInterval(updateStatusBarClock, 15000);
+            updateAdminBrandingUI();
+            populateEmployeeSelects();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
